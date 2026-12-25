@@ -1,0 +1,3846 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="نموذج تسجيل حضور متطوعي نشاط محو الأمية – جمعية رسالة (فرع مدينة نصر)" />
+  <title>تسجيل حضور المتطوعين | محو الأمية – جمعية رسالة (مدينة نصر)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* هوية الألوان: أزرق غامق + أبيض نقي + لمسة برتقالي دافي */
+      --navy-950: #091B33;
+      --navy-900: #0F294A;
+      --navy-800: #173B66;
+      --navy-700: #234F82;
+      --navy-100: #EBF1F8;
+      --navy-50: #F4F7FB;
+
+      --orange-600: #D45B17;
+      --orange-500: #E86F25;
+      --orange-400: #F38B4A;
+      --orange-100: #FDECE0;
+      --orange-50: #FFF6F0;
+
+      --surface-page: #F6F8FB;
+      --surface-card: #FFFFFF;
+      --surface-subtle: #F9FAFC;
+
+      --text-primary: #0F233D;
+      --text-secondary: #4D6078;
+      --text-muted: #76889E;
+
+      --border-default: #DCE4EE;
+      --border-strong: #C2D0E0;
+
+      --success-text: #146C43;
+      --success-bg: #EBF9F1;
+      --success-border: #B7E4CC;
+
+      --error-text: #B42318;
+      --error-bg: #FEF3F2;
+      --error-border: #F5C2C0;
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      --shadow-card: 0 10px 30px -12px rgba(15, 41, 74, 0.12), 0 2px 6px rgba(15, 41, 74, 0.04);
+      --shadow-hero-card: 0 18px 40px -14px rgba(9, 27, 51, 0.22), 0 4px 12px rgba(9, 27, 51, 0.06);
+      --shadow-btn: 0 8px 20px -6px rgba(232, 111, 37, 0.45);
+      --shadow-btn-hover: 0 12px 24px -6px rgba(212, 91, 23, 0.52);
+
+      --font-sans: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+      --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-smooth: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--surface-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* الترويسة العلوية */
+    .hero-header {
+      position: relative;
+      background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 58%, var(--navy-800) 100%);
+      color: #FFFFFF;
+      padding: 36px 20px 84px;
+      overflow: hidden;
+    }
+
+    .hero-header::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -100px;
+      top: -90px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 111, 37, 0.22) 0%, rgba(232, 111, 37, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: -80px;
+      bottom: -120px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 620px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .brand-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      backdrop-filter: blur(6px);
+    }
+
+    .org-subtitle {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.82);
+      letter-spacing: 0.01em;
+      margin-bottom: 6px;
+    }
+
+    .org-subtitle span {
+      color: var(--orange-400);
+      margin-inline: 6px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.5rem, 4.6vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: rgba(235, 241, 248, 0.82);
+      max-width: 450px;
+      font-weight: 400;
+    }
+
+    /* الحاوية الرئيسية */
+    .main-container {
+      width: 100%;
+      max-width: 620px;
+      margin: -56px auto 0;
+      padding: 0 16px 40px;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* كارت إجمالي المسجلين */
+    .stats-card {
+      background: var(--surface-card);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px 20px;
+      box-shadow: var(--shadow-hero-card);
+      border: 1px solid rgba(220, 228, 238, 0.85);
+    }
+
+    .stats-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .stats-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .stats-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--orange-50);
+      color: var(--orange-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stats-label {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .stats-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .demo-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--navy-50);
+      color: var(--navy-700);
+      font-weight: 600;
+      font-size: 0.74rem;
+    }
+
+    .stats-count-wrap {
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .stats-number {
+      font-size: clamp(2rem, 6vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--navy-900);
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+      transition: transform var(--transition-smooth), color var(--transition-fast);
+    }
+
+    .stats-number.bump {
+      transform: scale(1.16);
+      color: var(--orange-500);
+    }
+
+    .stats-unit {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 3px;
+      text-align: center;
+    }
+
+    /* توزيع الحضور حسب الفعالية (8 أحداث: 4×2 على الديسكتوب و 2×4 على الموبايل) */
+    .shift-breakdown {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--navy-100);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .shift-stat {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 6px;
+      text-align: center;
+      transition: background-color var(--transition-fast);
+    }
+
+    .shift-stat.active-highlight {
+      background: var(--orange-50);
+    }
+
+    .shift-stat-value {
+      display: block;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .shift-stat.active-highlight .shift-stat-value {
+      color: var(--orange-600);
+    }
+
+    .shift-stat-name {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    /* كارت النموذج */
+    .form-card {
+      background: var(--surface-card);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px 26px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(220, 228, 238, 0.85);
+    }
+
+    .card-header {
+      margin-bottom: 22px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* رسائل التنبيه (نجاح / تحذير / خطأ) */
+    .alert-banner {
+      display: none;
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+      gap: 12px;
+      animation: slideDown 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .alert-banner.visible {
+      display: flex;
+    }
+
+    .alert-banner.success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .alert-banner.warning {
+      background: var(--orange-50);
+      border: 1px solid #F6C8A9;
+      color: #9A3F0D;
+    }
+
+    .alert-banner.error {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .alert-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .alert-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .alert-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .alert-text {
+      font-size: 0.85rem;
+      opacity: 0.94;
+      line-height: 1.55;
+    }
+
+    .alert-close {
+      background: transparent;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      opacity: 0.7;
+      transition: opacity var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .alert-close:hover {
+      opacity: 1;
+    }
+
+    /* حقول النموذج */
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .required-mark {
+      color: var(--error-text);
+      margin-inline-start: 3px;
+    }
+
+    .optional-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      inset-inline-start: 14px;
+      z-index: 2;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      transition: color var(--transition-fast);
+    }
+
+    .field-control {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      padding-inline-start: 44px;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .field-control::placeholder {
+      color: #95A4B8;
+      font-weight: 400;
+    }
+
+    .field-control:hover {
+      border-color: var(--border-strong);
+      background: #FFFFFF;
+    }
+
+    .field-control:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--navy-800);
+      box-shadow: 0 0 0 4px rgba(23, 59, 102, 0.1);
+    }
+
+    .input-wrap:focus-within .input-icon {
+      color: var(--navy-800);
+    }
+
+    .field-control.is-invalid {
+      border-color: var(--error-text);
+      background: var(--error-bg);
+    }
+
+    .field-control.is-invalid:focus {
+      box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.1);
+    }
+
+    .phone-input {
+      direction: ltr;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+    }
+
+    .select-control {
+      padding-inline-end: 42px;
+      cursor: pointer;
+    }
+
+    .select-chevron {
+      position: absolute;
+      inset-inline-end: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      transition: transform var(--transition-fast), color var(--transition-fast);
+    }
+
+    .input-wrap:focus-within .select-chevron {
+      color: var(--navy-800);
+    }
+
+    .textarea-control {
+      padding-inline-start: 14px;
+      min-height: 86px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .field-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 18px;
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .field-error {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--error-text);
+      display: none;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .char-counter {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      margin-inline-start: auto;
+    }
+
+    /* الحاوية الذكية للحقول الفرعية */
+    .subdetail-panel {
+      display: none;
+      background: var(--navy-50);
+      border: 1px solid var(--navy-100);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      flex-direction: column;
+      gap: 11px;
+      animation: slideDown 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .subdetail-panel.visible {
+      display: flex;
+    }
+
+    .subdetail-panel .field-control {
+      background: #FFFFFF;
+    }
+
+    .subdetail-panel .field-control.is-invalid {
+      background: var(--error-bg);
+    }
+
+    /* الحقل الفرعي الثاني داخل الدعاية (أونلاين / أوفلاين) */
+    .nested-subfield {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-default);
+      animation: slideDown 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nested-subfield.visible {
+      display: flex;
+    }
+
+    /* أزرار الاختيار الإلزامي (فرز ومعرض / دعاية) */
+    .radio-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .radio-choice-grid.two-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .radio-choice {
+      position: relative;
+    }
+
+    .radio-choice input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-choice-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      padding: 11px 8px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      min-height: 54px;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .radio-choice-sub {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .radio-choice-label:hover {
+      border-color: var(--navy-700);
+    }
+
+    .radio-choice input[type="radio"]:checked + .radio-choice-label {
+      background: var(--orange-50);
+      border-color: var(--orange-500);
+      color: var(--orange-600);
+      box-shadow: 0 0 0 3px rgba(232, 111, 37, 0.14);
+    }
+
+    .radio-choice input[type="radio"]:checked + .radio-choice-label .radio-choice-sub {
+      color: #9A3F0D;
+    }
+
+    .radio-choice input[type="radio"]:focus-visible + .radio-choice-label {
+      box-shadow: 0 0 0 3px rgba(23, 59, 102, 0.2);
+    }
+
+    .radio-choice-grid.is-invalid .radio-choice-label {
+      border-color: var(--error-text);
+      background: var(--error-bg);
+    }
+
+    /* زر التسجيل الرئيسي */
+    /* ملاحظة الخصوصية وخانة الفيدباك السري */
+    .privacy-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      background: var(--navy-50);
+      border: 1px solid var(--navy-100);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+    }
+
+    .privacy-note-icon {
+      flex-shrink: 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .confidential-check {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .confidential-check:hover {
+      border-color: var(--border-strong);
+      background: #FFFFFF;
+    }
+
+    .confidential-check input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .confidential-check-box {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      border: 1.8px solid var(--border-strong);
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .confidential-check-box::after {
+      content: "";
+      width: 5px;
+      height: 10px;
+      border: solid #FFFFFF;
+      border-width: 0 2.2px 2.2px 0;
+      transform: rotate(45deg) scale(0);
+      margin-top: -2px;
+      transition: transform var(--transition-fast);
+    }
+
+    .confidential-check input[type="checkbox"]:checked + .confidential-check-box {
+      background: var(--orange-500);
+      border-color: var(--orange-500);
+    }
+
+    .confidential-check input[type="checkbox"]:checked + .confidential-check-box::after {
+      transform: rotate(45deg) scale(1);
+    }
+
+    .confidential-check:has(input:checked) {
+      border-color: var(--orange-500);
+      background: var(--orange-50);
+    }
+
+    .confidential-check input[type="checkbox"]:focus-visible + .confidential-check-box {
+      box-shadow: 0 0 0 3px rgba(23, 59, 102, 0.22);
+    }
+
+    .confidential-check-text {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .submit-btn {
+      margin-top: 6px;
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--orange-500) 0%, var(--orange-600) 100%);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 1.02rem;
+      font-weight: 700;
+      padding: 15px 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow-btn);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-btn-hover);
+      filter: brightness(1.03);
+    }
+
+    .submit-btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .submit-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(232, 111, 37, 0.28), var(--shadow-btn);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.78;
+      cursor: wait;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 700ms linear infinite;
+      display: none;
+    }
+
+    .submit-btn.is-loading .spinner {
+      display: inline-block;
+    }
+
+    .submit-btn.is-loading .btn-icon {
+      display: none;
+    }
+
+    /* سجل الحدث الحالي (معاينة تجريبية فقط) */
+
+    .recent-card.hidden {
+      display: none;
+    }
+
+    .recent-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .recent-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .recent-count-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--navy-50);
+      color: var(--navy-700);
+    }
+
+    .recent-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .recent-empty {
+      text-align: center;
+      padding: 20px 12px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .recent-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--navy-100);
+      animation: fadeIn 260ms ease-out;
+    }
+
+    .recent-item:first-child {
+      border-top: none;
+      padding-top: 2px;
+    }
+
+    .recent-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .recent-person {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--navy-100);
+      color: var(--navy-900);
+      font-size: 0.86rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .recent-item.is-new .avatar-circle {
+      background: var(--orange-100);
+      color: var(--orange-600);
+    }
+
+    .recent-details {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .recent-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .recent-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .recent-subdetail {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--navy-50);
+      color: var(--navy-800);
+      font-size: 0.77rem;
+      font-weight: 700;
+    }
+
+    .recent-note {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border-radius: 8px;
+      padding: 5px 10px;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    /* سجل الحدث — داخل لوحة المسؤولين فقط */
+
+    .admin-log .recent-header {
+      margin-bottom: 8px;
+    }
+
+    .admin-log .recent-list {
+      max-height: 320px;
+      overflow-y: auto;
+      padding-inline-end: 4px;
+    }
+
+    .recent-feedback {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background: #FFFFFF;
+      border: 1px dashed var(--border-default);
+      border-radius: 8px;
+      padding: 5px 10px;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .recent-feedback.is-secret {
+      background: var(--orange-100);
+      border-color: var(--orange-600);
+      color: var(--navy-900);
+    }
+
+    .shift-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--navy-50);
+      color: var(--navy-800);
+    }
+
+    .shift-badge.accent {
+      background: var(--orange-100);
+      color: var(--orange-600);
+    }
+
+    /* التذييل + مدخل الإدارة المخفي */
+    .page-footer {
+      text-align: center;
+      padding: 8px 16px 28px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-footer strong {
+      color: var(--navy-800);
+      font-weight: 700;
+    }
+
+    .admin-trigger-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 999px;
+      opacity: 0.72;
+      transition: opacity var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .admin-trigger-btn:hover {
+      opacity: 1;
+      background: var(--navy-100);
+      color: var(--navy-900);
+    }
+
+    /* نافذة الإدارة المحمية بكلمة مرور */
+
+
+
+    .admin-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .admin-modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-modal-close {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-default);
+      color: var(--text-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .admin-modal-close:hover {
+      background: var(--navy-50);
+      color: var(--navy-900);
+    }
+
+    .admin-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .admin-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .admin-btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--navy-900);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 11px 16px;
+      cursor: pointer;
+      transition: background-color var(--transition-fast);
+    }
+
+    .admin-btn-primary:hover {
+      background: var(--navy-800);
+    }
+
+    .admin-btn-danger {
+      width: 100%;
+      border: 1.5px solid #F2B8B5;
+      border-radius: var(--radius-sm);
+      background: var(--error-bg);
+      color: var(--error-text);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 11px 16px;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .admin-btn-danger:hover {
+      background: #FEE4E2;
+      border-color: var(--error-text);
+    }
+
+    .admin-btn-secondary {
+      width: 100%;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    .admin-btn-secondary:hover {
+      background: var(--navy-50);
+    }
+
+    .confirm-reset-box {
+      display: none;
+      background: var(--orange-50);
+      border: 1px solid #F6C8A9;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 0.83rem;
+      color: #9A3F0D;
+      gap: 10px;
+      flex-direction: column;
+    }
+
+    .confirm-reset-box.visible {
+      display: flex;
+    }
+
+    .confirm-reset-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .admin-status-msg {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--success-text);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      display: none;
+    }
+
+    .admin-status-msg.visible {
+      display: block;
+    }
+
+    .hidden-block {
+      display: none !important;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 540px) {
+      .hero-header {
+        padding: 28px 16px 76px;
+      }
+
+      .main-container {
+        margin-top: -50px;
+        padding: 0 12px 32px;
+        gap: 16px;
+      }
+
+      .stats-card {
+        padding: 18px 16px 16px;
+      }
+
+      .stats-icon {
+        width: 42px;
+        height: 42px;
+      }
+
+      .shift-breakdown {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .radio-choice-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .radio-choice-grid.two-cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .radio-choice-label {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 11px 14px;
+        min-height: 46px;
+      }
+
+      .radio-choice-grid.two-cols .radio-choice-label {
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .form-card {
+        padding: 22px 18px 20px;
+      }
+
+      .recent-card {
+        padding: 18px 16px;
+      }
+
+      .recent-item {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .shift-badge {
+        align-self: flex-start;
+        margin-inline-start: 47px;
+      }
+    }
+    /* ===== نافذة المسؤولين (محسّنة للموبايل والشاشات القصيرة) ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 27, 51, 0.6);
+      display: none;
+      padding: 16px;
+      z-index: 100;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 180ms ease-out;
+    }
+
+    .admin-modal {
+      width: 100%;
+      max-width: 440px;
+      margin: auto;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 24px 50px -16px rgba(9, 27, 51, 0.4);
+      border: 1px solid var(--border-default);
+      animation: slideDown 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .admin-modal.is-wide {
+      max-width: 980px;
+      height: min(90vh, 900px);
+      height: min(90dvh, 900px);
+      min-height: 480px;
+      padding: 18px 20px;
+    }
+
+    .admin-auth {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .admin-auth .admin-desc {
+      margin-bottom: 0;
+    }
+
+    .admin-auth-actions {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+    }
+
+    .admin-view {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      gap: 12px;
+    }
+
+    .admin-view-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-inline-end: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .admin-view-footer {
+      border-top: 1px solid var(--border-default);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .admin-footer-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .admin-footer-actions button {
+      padding: 10px 8px;
+      font-size: 0.84rem;
+    }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .admin-stat-card {
+      background: var(--navy-50);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .admin-stat-card.is-main {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #FFFFFF;
+    }
+
+    .admin-stat-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .admin-stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .admin-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .admin-seg {
+      display: inline-flex;
+      background: var(--navy-50);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .admin-seg-btn {
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .admin-seg-btn.active {
+      background: var(--orange-500);
+      color: #FFFFFF;
+    }
+
+    .admin-filter-select,
+    .admin-filter-search {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      background: #FFFFFF;
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 0;
+    }
+
+    .admin-filter-select { flex: 1 1 150px; }
+    .admin-filter-search { flex: 2 1 180px; }
+
+    .admin-filter-select:focus,
+    .admin-filter-search:focus {
+      outline: none;
+      border-color: var(--navy-700);
+    }
+
+    .admin-cards {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .admin-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .admin-card.is-secret {
+      border-color: var(--orange-400);
+      background: var(--orange-50);
+    }
+
+    .admin-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .admin-card-person {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .admin-card-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--navy-900);
+      overflow-wrap: anywhere;
+    }
+
+    .admin-card-phone {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy-700);
+      unicode-bidi: plaintext;
+    }
+
+    .admin-card-time {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .admin-secret-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--orange-600);
+      background: var(--orange-100);
+      border-radius: 999px;
+      padding: 2px 9px;
+      width: fit-content;
+    }
+
+    .admin-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 28px 10px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .admin-link-btn {
+      align-self: center;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    @media (max-width: 720px) {
+      .admin-cards { grid-template-columns: 1fr; }
+      .admin-footer-actions { grid-template-columns: 1fr 1fr; }
+      .admin-stats { grid-template-columns: 1.4fr 1fr 1fr; gap: 6px; }
+      .admin-stat-card { padding: 7px 8px; }
+      .admin-stat-label { font-size: 0.66rem; }
+      .admin-stat-value { font-size: 1.2rem; }
+      .admin-footer-actions button { padding: 8px 4px; font-size: 0.78rem; }
+    }
+
+    @media (max-width: 540px) {
+      .modal-backdrop { padding: 0; }
+      .admin-modal {
+        max-width: none;
+        min-height: 100vh;
+        min-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        padding: 16px 14px;
+      }
+      .admin-modal.is-wide {
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
+        max-width: none;
+        padding: 14px 12px;
+      }
+    }
+
+    @media (max-height: 520px) {
+      .admin-modal.is-wide { height: auto; min-height: 520px; }
+      .admin-view-body { overflow: visible; }
+    }
+    /* ===== اللجنة / الإكمال التلقائي / التاريخ ===== */
+    .name-field .input-wrap {
+      position: relative;
+    }
+
+    .suggest-list {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      inset-inline: 0;
+      z-index: 30;
+      list-style: none;
+      margin: 0;
+      padding: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 14px 30px -12px rgba(9, 27, 51, 0.28);
+      max-height: 232px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .suggest-list.open {
+      display: block;
+    }
+
+    .suggest-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .suggest-item:hover,
+    .suggest-item.is-active {
+      background: var(--navy-50);
+      color: var(--navy-900);
+    }
+
+    .date-control {
+      position: relative;
+      text-align: start;
+      min-height: 50px;
+      cursor: pointer;
+    }
+
+    .date-control::-webkit-datetime-edit {
+      cursor: pointer;
+    }
+
+    .date-control::-webkit-calendar-picker-indicator {
+      position: absolute;
+      inset: 0;
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    #panelFollowup .textarea-control {
+      min-height: 110px;
+    }
+
+    /* ===== إصلاح سكرول لوحة المسؤولين على الموبايل ===== */
+    html.modal-open,
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .admin-view-body {
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .admin-modal.is-wide {
+      max-height: 100dvh;
+    }
+
+    /* ===== شارات الكروت داخل لوحة المسؤولين ===== */
+    .admin-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .admin-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 3px 10px;
+      background: var(--navy-100);
+      color: var(--navy-800);
+      white-space: nowrap;
+    }
+
+    .admin-chip.is-committee { background: var(--navy-900); color: #FFFFFF; }
+    .admin-chip.is-date { background: #FFFFFF; border: 1px solid var(--border-strong); color: var(--text-secondary); }
+    .admin-chip.is-event { background: var(--success-bg); color: var(--success-text); }
+    .admin-chip.is-task { background: var(--orange-100); color: var(--orange-600); }
+    .admin-chip.is-followup { background: #EDE9FE; color: #5B21B6; }
+
+    .admin-line {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .admin-line strong { color: var(--navy-900); }
+
+    .admin-followup-box {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+      background: #F5F3FF;
+      border: 1px solid #DDD6FE;
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 9.5C5 8.12 6.12 7 7.5 7H12.5C14.43 7 16 8.57 16 10.5V24.5C16 23.12 14.88 22 13.5 22H7.5C6.12 22 5 20.88 5 19.5V9.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M27 9.5C27 8.12 25.88 7 24.5 7H19.5C17.57 7 16 8.57 16 10.5V24.5C16 23.12 17.12 22 18.5 22H24.5C25.88 22 27 20.88 27 19.5V9.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="16" cy="4.2" r="2.2" fill="#F38B4A"/>
+        </svg>
+      </div>
+      <p class="org-subtitle">جمعية رسالة للأعمال الخيرية<span>•</span>فرع مدينة نصر</p>
+      <h1 class="hero-title">تسجيل حضور متطوعي محو الأمية</h1>
+      <p class="hero-desc">سجّل بيانات حضورك بسهولة لتوثيق مشاركتك في أنشطة وفعاليات لجنة محو الأمية</p>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- كارت إجمالي المسجلين في الحدث الحالي -->
+    <section class="stats-card" aria-label="إحصائيات التسجيل">
+      <div class="stats-top">
+        <div class="stats-info">
+          <div class="stats-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div>
+            <div class="stats-label">إجمالي المسجلين حالياً</div>
+            <div class="stats-meta">
+              <span class="demo-tag" id="dataSourceBadge">بيانات تجريبية مؤقتة</span>
+              <span id="lastUpdatedText">جاهز للربط مع Google Sheets</span>
+            </div>
+          </div>
+        </div>
+        <div class="stats-count-wrap" aria-live="polite">
+          <span class="stats-number" id="totalRegistered">0</span>
+          <span class="stats-unit">متطوع</span>
+        </div>
+      </div>
+
+      <div class="shift-breakdown" id="shiftBreakdown" aria-label="توزيع المسجلين حسب الحدث">
+        <div class="shift-stat" data-shift="فرز ومعرض">
+          <span class="shift-stat-value" id="count-sorting-fair">0</span>
+          <span class="shift-stat-name">فرز ومعرض</span>
+        </div>
+        <div class="shift-stat" data-shift="دعاية">
+          <span class="shift-stat-value" id="count-publicity">0</span>
+          <span class="shift-stat-name">دعاية</span>
+        </div>
+        <div class="shift-stat" data-shift="رحلة">
+          <span class="shift-stat-value" id="count-trip">0</span>
+          <span class="shift-stat-name">رحلة</span>
+        </div>
+        <div class="shift-stat" data-shift="اجتماع النشاط">
+          <span class="shift-stat-value" id="count-meeting">0</span>
+          <span class="shift-stat-name">اجتماع النشاط</span>
+        </div>
+        <div class="shift-stat" data-shift="كرنفال فرحه">
+          <span class="shift-stat-value" id="count-carnival">0</span>
+          <span class="shift-stat-name">كرنفال فرحه</span>
+        </div>
+        <div class="shift-stat" data-shift="يوم عيله">
+          <span class="shift-stat-value" id="count-family">0</span>
+          <span class="shift-stat-name">يوم عيله</span>
+        </div>
+        <div class="shift-stat" data-shift="حصص">
+          <span class="shift-stat-value" id="count-classes">0</span>
+          <span class="shift-stat-name">حصص</span>
+        </div>
+        <div class="shift-stat" data-shift="خروجه الحديقة">
+          <span class="shift-stat-value" id="count-park">0</span>
+          <span class="shift-stat-name">خروجه الحديقة</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- نموذج تسجيل الحضور -->
+    <section class="form-card" aria-labelledby="formHeading">
+      <div class="card-header">
+        <h2 class="card-title" id="formHeading">بيانات الحضور</h2>
+        <p class="card-subtitle">برجاء استكمال جميع الخانات الظاهرة لتأكيد تسجيل حضورك اليوم</p>
+      </div>
+
+      <div class="alert-banner" id="alertBanner" role="status" aria-live="polite">
+        <div class="alert-icon" id="alertIcon" aria-hidden="true"></div>
+        <div class="alert-body">
+          <div class="alert-title" id="alertTitle"></div>
+          <div class="alert-text" id="alertText"></div>
+        </div>
+        <button type="button" class="alert-close" id="alertCloseBtn" aria-label="إغلاق التنبيه">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="attendanceForm" class="form-stack" novalidate>
+        <!-- اللجنة (إلزامي) -->
+        <div class="field-group">
+          <label class="field-label" for="committee">
+            اللجنة<span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+            <select id="committee" name="committee" class="field-control select-control" required>
+              <option value="" disabled selected>اختر لجنتك...</option>
+              <option value="لجنة اقرأ">لجنة اقرأ</option>
+              <option value="لجنة HR">لجنة HR</option>
+              <option value="لجنة اجتماعية">لجنة اجتماعية</option>
+              <option value="لجنة تعليمية">لجنة تعليمية</option>
+              <option value="لجنة دعاية">لجنة دعاية</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </span>
+          </div>
+          <div class="field-footer">
+            <span class="field-error" id="committeeError"></span>
+          </div>
+        </div>
+
+        <!-- الاسم ثلاثي (مع اقتراحات حسب اللجنة) -->
+        <div class="field-group name-field">
+          <label class="field-label" for="fullName">
+            الاسم ثلاثي<span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </span>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              class="field-control"
+              placeholder="مثال: أحمد محمد محمود"
+              autocomplete="off"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="nameSuggestions"
+              required
+            />
+            <ul class="suggest-list" id="nameSuggestions" role="listbox" aria-label="اقتراحات الأسماء"></ul>
+          </div>
+          <div class="field-footer">
+            <span class="field-hint" id="nameHint">اختر اللجنة أولاً لتظهر لك أسماء لجنتك — ولو اسمك مش موجود اكتبه بنفسك</span>
+            <span class="field-error" id="fullNameError"></span>
+          </div>
+        </div>
+
+        <!-- رقم الهاتف (واتساب) -->
+        <div class="field-group">
+          <label class="field-label" for="whatsappPhone">
+            رقم الهاتف (واتساب)<span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            <input
+              type="tel"
+              id="whatsappPhone"
+              name="whatsappPhone"
+              class="field-control phone-input"
+              placeholder="01xxxxxxxxx"
+              inputmode="numeric"
+              autocomplete="tel"
+              maxlength="11"
+              pattern="01[0-9]{9}"
+              required
+            />
+          </div>
+          <div class="field-footer">
+            <span class="field-hint" id="phoneHint">11 رقم بالظبط ويبدأ بـ 01 (أرقام فقط من غير مسافات أو حروف)</span>
+            <span class="field-error" id="whatsappPhoneError"></span>
+          </div>
+        </div>
+
+        <!-- قائمة اختيار الحدث / الشيفت -->
+        <div class="field-group">
+          <label class="field-label" for="eventShift">
+            الحدث / الشيفت<span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </span>
+            <select id="eventShift" name="eventShift" class="field-control select-control" required>
+              <option value="" disabled selected>اختر الحدث أو الشيفت...</option>
+              <option value="فرز ومعرض">فرز ومعرض</option>
+              <option value="دعاية">دعاية</option>
+              <option value="رحلة">رحلة</option>
+              <option value="اجتماع النشاط">اجتماع النشاط</option>
+              <option value="كرنفال فرحه">كرنفال فرحه</option>
+              <option value="يوم عيله">يوم عيله</option>
+              <option value="حصص">حصص</option>
+              <option value="خروجه الحديقة">خروجه الحديقة</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </span>
+          </div>
+          <div class="field-footer">
+            <span class="field-error" id="eventShiftError"></span>
+          </div>
+
+          <!-- (1) فرز ومعرض: اختيار إلزامي (فرز الكتب / المعرض / الاتنين) -->
+          <div class="subdetail-panel" id="panelSortingFair">
+            <span class="field-label">
+              حدّد حضرت إيه بالظبط<span class="required-mark" aria-hidden="true">*</span>
+            </span>
+            <div class="radio-choice-grid" id="sortingFairGrid" role="radiogroup" aria-label="تفاصيل حضور فرز ومعرض">
+              <div class="radio-choice">
+                <input type="radio" id="sfBooks" name="sortingFairType" value="فرز الكتب" />
+                <label class="radio-choice-label" for="sfBooks">
+                  <span>فرز الكتب</span>
+                  <span class="radio-choice-sub">شيفت الفرز فقط</span>
+                </label>
+              </div>
+              <div class="radio-choice">
+                <input type="radio" id="sfFair" name="sortingFairType" value="المعرض" />
+                <label class="radio-choice-label" for="sfFair">
+                  <span>المعرض</span>
+                  <span class="radio-choice-sub">يوم المعرض فقط</span>
+                </label>
+              </div>
+              <div class="radio-choice">
+                <input type="radio" id="sfBoth" name="sortingFairType" value="فرز الكتب والمعرض" />
+                <label class="radio-choice-label" for="sfBoth">
+                  <span>الاتنين</span>
+                  <span class="radio-choice-sub">فرز الكتب + المعرض</span>
+                </label>
+              </div>
+            </div>
+            <span class="field-error" id="sortingFairError"></span>
+          </div>
+
+          <!-- (2) دعاية: اختيار إلزامي (أونلاين / أوفلاين) + حقل فرعي إلزامي -->
+          <div class="subdetail-panel" id="panelPublicity">
+            <span class="field-label">
+              نوع الدعاية<span class="required-mark" aria-hidden="true">*</span>
+            </span>
+            <div class="radio-choice-grid two-cols" id="publicityModeGrid" role="radiogroup" aria-label="اختيار نوع الدعاية">
+              <div class="radio-choice">
+                <input type="radio" id="pubOnline" name="publicityMode" value="أونلاين" />
+                <label class="radio-choice-label" for="pubOnline">
+                  <span>أونلاين</span>
+                  <span class="radio-choice-sub">سوشيال ميديا أو جروبات</span>
+                </label>
+              </div>
+              <div class="radio-choice">
+                <input type="radio" id="pubOffline" name="publicityMode" value="أوفلاين" />
+                <label class="radio-choice-label" for="pubOffline">
+                  <span>أوفلاين</span>
+                  <span class="radio-choice-sub">نزول ميداني في الشارع</span>
+                </label>
+              </div>
+            </div>
+            <span class="field-error" id="publicityModeError"></span>
+
+            <!-- الحقل الفرعي الثاني للدعاية (يظهر حسب أونلاين أو أوفلاين) -->
+            <div class="nested-subfield" id="publicityDetailWrap">
+              <label class="field-label" for="publicityDetailInput">
+                <span id="publicityDetailLabelText">تفاصيل الدعاية</span><span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"/>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="publicityDetailInput"
+                  name="publicityDetailInput"
+                  class="field-control"
+                  placeholder=""
+                  maxlength="120"
+                />
+              </div>
+              <span class="field-error" id="publicityDetailError"></span>
+            </div>
+          </div>
+
+          <!-- (3) حقل نصي فرعي إلزامي للأحداث: رحلة / كرنفال فرحه / حصص / خروجه الحديقة -->
+          <div class="subdetail-panel" id="panelTextSubfield">
+            <label class="field-label" for="textSubfieldInput">
+              <span id="textSubfieldLabelText">التفاصيل</span><span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="textSubfieldInput"
+                name="textSubfieldInput"
+                class="field-control"
+                placeholder=""
+                maxlength="120"
+              />
+            </div>
+            <span class="field-error" id="textSubfieldError"></span>
+          </div>
+        </div>
+
+        <!-- تاريخ الحدث (إلزامي) -->
+        <div class="field-group">
+          <label class="field-label" for="eventDate">
+            تاريخ الحدث اللي حضرته<span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </span>
+            <input type="date" id="eventDate" name="eventDate" class="field-control date-control" required />
+          </div>
+          <div class="field-footer">
+            <span class="field-hint" id="eventDateHint">اختر تاريخ يوم الحدث نفسه حتى لو بتسجل النهاردة لحدث إمبارح أو من أول شهر 12</span>
+            <span class="field-error" id="eventDateError"></span>
+          </div>
+        </div>
+
+        <!-- نوع المشاركة (إلزامي) -->
+        <div class="field-group">
+          <span class="field-label">
+            نوع المشاركة<span class="required-mark" aria-hidden="true">*</span>
+          </span>
+          <div class="radio-choice-grid two-cols" id="participationGrid" role="radiogroup" aria-label="نوع المشاركة">
+            <div class="radio-choice">
+              <input type="radio" id="partEvent" name="participationType" value="حضور عادي (إيفنت)" />
+              <label class="radio-choice-label" for="partEvent">
+                <span>حضور عادي</span>
+                <span class="radio-choice-sub">إيفنت</span>
+              </label>
+            </div>
+            <div class="radio-choice">
+              <input type="radio" id="partTask" name="participationType" value="مسؤولية (تاسك)" />
+              <label class="radio-choice-label" for="partTask">
+                <span>مسؤولية</span>
+                <span class="radio-choice-sub">تاسك</span>
+              </label>
+            </div>
+            <div class="radio-choice hidden-block" id="followupChoice">
+              <input type="radio" id="partFollowup" name="participationType" value="متابعة أونلاين (خاص بـ HR)" />
+              <label class="radio-choice-label" for="partFollowup">
+                <span>متابعة أونلاين</span>
+                <span class="radio-choice-sub">خاص بـ HR</span>
+              </label>
+            </div>
+          </div>
+          <span class="field-error" id="participationError"></span>
+
+          <!-- مسؤولية (تاسك): نوع المسؤولية إلزامي -->
+          <div class="subdetail-panel" id="panelTask">
+            <label class="field-label" for="taskRoleInput">
+              نوع المسؤولية<span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"/>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="taskRoleInput"
+                name="taskRole"
+                class="field-control"
+                placeholder="مثال: مسؤول اليوم، مسؤول ركن الكتب..."
+                maxlength="120"
+              />
+            </div>
+            <span class="field-error" id="taskRoleError"></span>
+          </div>
+
+          <!-- متابعة أونلاين (HR فقط) -->
+          <div class="subdetail-panel" id="panelFollowup">
+            <label class="field-label" for="followedCommittee">
+              اللجنة التي تمت متابعتها<span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrap">
+              <select id="followedCommittee" name="followedCommittee" class="field-control select-control">
+                <option value="" disabled selected>اختر اللجنة...</option>
+                <option value="اقرأ">اقرأ</option>
+                <option value="اجتماعية">اجتماعية</option>
+                <option value="تعليمية">تعليمية</option>
+                <option value="دعاية">دعاية</option>
+                <option value="HR">HR</option>
+                <option value="الكل">الكل</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </span>
+            </div>
+            <span class="field-error" id="followedCommitteeError"></span>
+
+            <label class="field-label" for="followupDetails">
+              تفاصيل / طريقة المتابعة<span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="followupDetails"
+              name="followupDetails"
+              class="field-control textarea-control"
+              placeholder="اكتب طريقة المتابعة أو ملاحظاتك بحرية (مثلاً: متابعة واتساب، مكالمات، جرد غياب، إلخ)..."
+              maxlength="500"
+            ></textarea>
+            <span class="field-error" id="followupDetailsError"></span>
+            <span class="field-hint">تاريخ المتابعة بيتاخد من خانة «تاريخ الحدث» اللي فوق.</span>
+          </div>
+        </div>
+
+        <!-- فيدباك وملاحظات اليوم (إلزامي) -->
+        <div class="field-group">
+          <label class="field-label" for="notes">
+            فيدباك وملاحظات اليوم<span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <textarea
+            id="notes"
+            name="notes"
+            class="field-control textarea-control"
+            placeholder="لو أول مرة تحضر أو عندك أي فيدباك إيجابي أو سلبي عن اليوم أو شكوى.. اكتبها هنا بكل صراحة"
+            maxlength="250"
+            required
+          ></textarea>
+          <div class="field-footer">
+            <span class="field-error" id="notesError"></span>
+            <span class="char-counter" id="notesCounter">0 / 250</span>
+          </div>
+          <div class="privacy-note">
+            <span class="privacy-note-icon" aria-hidden="true">🔒</span>
+            <span>المربع ده محمي بالخصوصية التامة؛ أي فيدباك سلبي أو شكوى لا يطّلع عليها إلا مسؤولو النشاط فقط لحل المشاكل.</span>
+          </div>
+          <label class="confidential-check" for="isConfidential">
+            <input type="checkbox" id="isConfidential" name="isConfidential" />
+            <span class="confidential-check-box" aria-hidden="true"></span>
+            <span class="confidential-check-text">🔒 إرسال كفيدباك سري / شكوى (لا يظهر في القائمة العامة)</span>
+          </label>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="spinner" aria-hidden="true"></span>
+          <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <span id="submitBtnText">تأكيد تسجيل الحضور</span>
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <div><strong>نشاط محو الأمية — جمعية رسالة (فرع مدينة نصر)</strong> • نظام تسجيل الحضور التطوعي</div>
+    <button type="button" class="admin-trigger-btn" id="openAdminBtn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      <span>دخول المسؤولين</span>
+    </button>
+  </footer>
+
+  <!-- نافذة إدارة الحدث المحمية بكلمة مرور -->
+  <div class="modal-backdrop" id="adminModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="admin-modal" id="adminModal">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title" id="adminModalTitle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span id="adminModalTitleText">دخول المسؤولين</span>
+        </h3>
+        <button type="button" class="admin-modal-close" id="closeAdminBtn" aria-label="إغلاق">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- المرحلة 1: إدخال كلمة السر -->
+      <form id="adminAuthForm" class="admin-auth" novalidate>
+        <p class="admin-desc" id="adminAuthDesc">
+          سجل الحضور وأرقام التليفونات والفيدباك متاحة لمسؤولي النشاط فقط. اكتب كلمة المرور للدخول.
+        </p>
+        <div class="field-group">
+          <label class="field-label" for="adminPasswordInput">كلمة مرور الإدارة</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+              </svg>
+            </span>
+            <input
+              type="password"
+              id="adminPasswordInput"
+              class="field-control"
+              placeholder="أدخل كلمة المرور..."
+              autocomplete="off"
+            />
+          </div>
+          <span class="field-error" id="adminPasswordError"></span>
+        </div>
+        <div class="admin-auth-actions">
+          <button type="submit" class="admin-btn-primary">دخول</button>
+          <button type="button" class="admin-btn-secondary" id="cancelAuthBtn">إغلاق / إلغاء</button>
+        </div>
+      </form>
+
+      <!-- المرحلة 2: لوحة المسؤولين الكاملة -->
+      <div id="adminControlsView" class="admin-view hidden-block">
+        <div class="admin-view-body">
+          <div class="admin-stats">
+            <div class="admin-stat-card is-main">
+              <span class="admin-stat-label">إجمالي المسجلين في الحدث الحالي</span>
+              <strong class="admin-stat-value" id="adminTotalCount">0</strong>
+            </div>
+            <div class="admin-stat-card">
+              <span class="admin-stat-label">🔒 فيدباك سري</span>
+              <strong class="admin-stat-value" id="adminSecretCount">0</strong>
+            </div>
+            <div class="admin-stat-card">
+              <span class="admin-stat-label">المعروض الآن</span>
+              <strong class="admin-stat-value" id="adminShownCount">0</strong>
+            </div>
+          </div>
+
+          <div class="admin-filters">
+            <div class="admin-seg" role="group" aria-label="تصفية العرض">
+              <button type="button" class="admin-seg-btn active" data-filter="all">عرض الكل</button>
+              <button type="button" class="admin-seg-btn" data-filter="secret">🔒 السري فقط</button>
+            </div>
+            <select id="adminEventFilter" class="admin-filter-select" aria-label="تصفية حسب الحدث">
+              <option value="">كل الأحداث</option>
+            </select>
+            <select id="adminCommitteeFilter" class="admin-filter-select" aria-label="تصفية حسب اللجنة">
+              <option value="">كل اللجان</option>
+            </select>
+            <input type="search" id="adminSearch" class="admin-filter-search" placeholder="بحث بالاسم أو الرقم..." autocomplete="off" />
+          </div>
+
+          <ul class="admin-cards" id="recentList"></ul>
+
+          <button type="button" class="admin-link-btn" id="restoreDemoBtn">استرجاع بيانات التجربة</button>
+        </div>
+
+        <div class="admin-view-footer">
+          <div class="admin-status-msg" id="adminStatusMsg"></div>
+
+          <div class="confirm-reset-box" id="confirmResetBox">
+            <strong>هل أنت متأكد؟ سيتم حفظ كل التسجيلات الحالية في الأرشيف ثم تصفير العداد وسجل الحدث.</strong>
+            <div class="confirm-reset-actions">
+              <button type="button" class="admin-btn-danger" id="confirmResetBtn">نعم، أرشف وصفّر الآن</button>
+              <button type="button" class="admin-btn-secondary" id="cancelResetBtn">إلغاء</button>
+            </div>
+          </div>
+
+          <div class="admin-footer-actions">
+            <button type="button" class="admin-btn-secondary" id="copyDataBtn">📋 نسخ البيانات</button>
+            <button type="button" class="admin-btn-secondary" id="exportCsvBtn">⬇ تصدير CSV</button>
+            <button type="button" class="admin-btn-danger" id="requestResetBtn">أرشفة وتصفير الحدث (0)</button>
+            <button type="button" class="admin-btn-primary" id="lockAdminBtn">خروج / إغلاق</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * رابط Google Apps Script (Web App). اتركه فارغاً "" للتجربة المحلية فقط.
+     * لما تحط الرابط: التسجيل بيتبعت للشيت (POST) + بتتحدث الأسماء والعدادات من الشيت (GET) عند فتح الصفحة،
+     * ومع ذلك بيفضل الحفظ المحلي (localStorage) شغال للوحة المسؤولين.
+     */
+    const APPS_SCRIPT_URL = "";
+
+    /**
+     * إعدادات الصفحة:
+     * - ADMIN_PASSCODE: كلمة مرور «دخول المسؤولين» (مؤقتة)
+     * - STORAGE_KEY: مفتاح الحفظ المحلي لسجل الحدث الحالي
+     */
+    const CONFIG = {
+      ADMIN_PASSCODE: "resala123", // مؤقتة — غيّرها قبل النشر الفعلي
+      STORAGE_KEY: "resala_nasrcity_literacy_attendance_v4"
+    };
+
+    const COMMITTEES = ["لجنة اقرأ", "لجنة HR", "لجنة اجتماعية", "لجنة تعليمية", "لجنة دعاية"];
+    const HR_COMMITTEE = "لجنة HR";
+    const HR_FOLLOWUP_SHIFT = "متابعة أونلاين (خاص بـ HR)";
+
+    const PARTICIPATION = {
+      EVENT: "حضور عادي (إيفنت)",
+      TASK: "مسؤولية (تاسك)",
+      FOLLOWUP: HR_FOLLOWUP_SHIFT
+    };
+
+    // أسماء المتطوعين لكل لجنة (للإكمال التلقائي) — بتتحدث تلقائياً من الشيت لو APPS_SCRIPT_URL مملوء
+    const VOLUNTEERS_BY_COMMITTEE = {
+      "لجنة HR": ["استبرق أسامة", "فرح محمد", "مؤمن يوسف", "يوسف طوسون", "ندى أحمد", "رانيا مصطفى", "شيماء", "حسن سيد"],
+      "لجنة اجتماعية": ["شيماء أشرف عزت", "يوسف أحمد عبدالقادر احمد رضوان", "بسيمة عبدربه محمد", "محمود صابر عنتر", "محمد حسام عبد المجيد محمد", "شيماء نجيب محمود زايد", "عمرو محمد زين", "مريم احمد", "رانيا مصطفى", "يوسف محمد طوسون", "محمد ابراهيم عبدالعال", "ولاء محمد", "منار عبدالحليم"],
+      "لجنة اقرأ": ["ندى محمد خيري", "منال محمد الافغاني", "محمد طارق رجب عواد", "عمرو محمد زين", "شيرين مجدي", "رانيا تامر سيد", "شهد خلف", "بسمه عادل", "نور محمد", "سلمى أنس"],
+      "لجنة تعليمية": ["شريفه", "محمد حسام", "محمد احمد", "حبيبه محمد"],
+      "لجنة دعاية": ["منه محمد نبيل صالح", "حور ابراهيم عبد الغني", "زينب محمد خيري", "انجي السيد طه", "سلمى عثمان", "ملك كمال", "محمود جمال عيسى", "محمد كرم", "سلمى انس", "مريم سعيد"]
+    };
+
+    const EVENTS = [
+      "فرز ومعرض",
+      "دعاية",
+      "رحلة",
+      "اجتماع النشاط",
+      "كرنفال فرحه",
+      "يوم عيله",
+      "حصص",
+      "خروجه الحديقة"
+    ];
+
+    // إعدادات المربعات الفرعية النصية الإلزامية لكل حدث
+    const TEXT_SUBFIELD_CONFIG = {
+      "رحلة": {
+        label: "مكان أو اسم الرحلة",
+        placeholder: "مثال: نادي، نقابة الطفل، الحديقة الدولية...",
+        errorText: "برجاء كتابة مكان أو اسم الرحلة"
+      },
+      "كرنفال فرحه": {
+        label: "اسم المشاركة",
+        placeholder: "مثال: ركن التلوين، تنظيم، ألعاب أطفال، استقبال...",
+        errorText: "برجاء كتابة اسم المشاركة في كرنفال فرحه"
+      },
+      "حصص": {
+        label: "حصة إيه (المادة أو المستوى)",
+        placeholder: "مثال: عربي مستوى أول، حساب، تأسيس قراءة وكتابة...",
+        errorText: "برجاء تحديد المادة أو المستوى للحصة"
+      },
+      "خروجه الحديقة": {
+        label: "مكان الحديقة",
+        placeholder: "مثال: الحديقة الدولية، حديقة الطفل، حديقة الأزهر...",
+        errorText: "برجاء كتابة مكان الحديقة"
+      }
+    };
+
+    // إعدادات الحقل الفرعي الثاني داخل الدعاية (أونلاين / أوفلاين)
+    const PUBLICITY_DETAIL_CONFIG = {
+      "أوفلاين": {
+        label: "فين المكان (دعاية أوفلاين)",
+        placeholder: "مثال: شارع عباس العقاد، محيط الفرع، الجامعة...",
+        errorText: "برجاء كتابة مكان الدعاية الأوفلاين"
+      },
+      "أونلاين": {
+        label: "نوع الدعاية (دعاية أونلاين)",
+        placeholder: "مثال: نشر بوستات، شير ستوري، جروبات واتساب/فيسبوك...",
+        errorText: "برجاء كتابة نوع الدعاية الأونلاين"
+      }
+    };
+
+    const SEED_RECORDS = (() => {
+      const dayOffset = (n) => {
+        const d = new Date();
+        d.setDate(d.getDate() - n);
+        const p = (x) => String(x).padStart(2, "0");
+        return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+      };
+      const ago = (mins) => new Date(Date.now() - mins * 60 * 1000).toISOString();
+      const base = { taskRole: "", followedCommittee: "", followupDetails: "", isConfidential: false };
+      return [
+        { ...base, id: "seed-1", fullName: "سارة محمود عبد الرحمن", whatsapp: "01023456789", committee: "لجنة اقرأ",
+          shift: "فرز ومعرض", subDetail: "فرز الكتب والمعرض", eventDate: dayOffset(0),
+          participationType: PARTICIPATION.TASK, taskRole: "مسؤولة ركن الكتب",
+          notes: "تنظيم الركن كان ممتاز", createdAt: ago(10) },
+        { ...base, id: "seed-2", fullName: "عمر خالد إبراهيم", whatsapp: "01145678901", committee: "لجنة دعاية",
+          shift: "دعاية", subDetail: "أوفلاين - شارع عباس العقاد", eventDate: dayOffset(0),
+          participationType: PARTICIPATION.EVENT, notes: "لا يوجد", createdAt: ago(26) },
+        { ...base, id: "seed-3", fullName: "مريم طارق حسن", whatsapp: "01278901234", committee: "لجنة تعليمية",
+          shift: "حصص", subDetail: "عربي مستوى أول", eventDate: dayOffset(1),
+          participationType: PARTICIPATION.EVENT, notes: "مراجعة القراءة والكتابة", createdAt: ago(48) },
+        { ...base, id: "seed-4", fullName: "يوسف أحمد مصطفى", whatsapp: "01534567890", committee: "لجنة اجتماعية",
+          shift: "كرنفال فرحه", subDetail: "ركن الألعاب والرسم", eventDate: dayOffset(3),
+          participationType: PARTICIPATION.EVENT, notes: "لا يوجد", createdAt: ago(60) },
+        { ...base, id: "seed-5", fullName: "ندى وليد سمير", whatsapp: "01098765432", committee: "لجنة HR",
+          shift: "خروجه الحديقة", subDetail: "الحديقة الدولية", eventDate: dayOffset(2),
+          participationType: PARTICIPATION.FOLLOWUP, followedCommittee: "الكل",
+          followupDetails: "اتصلت بالمتطوعين واحد واحد وأكدت حضورهم وجبت ملاحظاتهم.",
+          notes: "عندي ملاحظة على تنظيم الخروجة وأفضّل تفضل سرية بين المسؤولين",
+          isConfidential: true, createdAt: ago(110) }
+      ];
+    })();
+
+    const elements = {
+      totalRegistered: document.getElementById("totalRegistered"),
+      countSortingFair: document.getElementById("count-sorting-fair"),
+      countPublicity: document.getElementById("count-publicity"),
+      countTrip: document.getElementById("count-trip"),
+      countMeeting: document.getElementById("count-meeting"),
+      countCarnival: document.getElementById("count-carnival"),
+      countFamily: document.getElementById("count-family"),
+      countClasses: document.getElementById("count-classes"),
+      countPark: document.getElementById("count-park"),
+      shiftStats: document.querySelectorAll(".shift-stat"),
+      dataSourceBadge: document.getElementById("dataSourceBadge"),
+      lastUpdatedText: document.getElementById("lastUpdatedText"),
+      form: document.getElementById("attendanceForm"),
+      committee: document.getElementById("committee"),
+      committeeError: document.getElementById("committeeError"),
+      nameSuggestions: document.getElementById("nameSuggestions"),
+      eventDate: document.getElementById("eventDate"),
+      eventDateError: document.getElementById("eventDateError"),
+      participationGrid: document.getElementById("participationGrid"),
+      participationRadios: document.querySelectorAll('input[name="participationType"]'),
+      participationError: document.getElementById("participationError"),
+      followupChoice: document.getElementById("followupChoice"),
+      partFollowup: document.getElementById("partFollowup"),
+      panelTask: document.getElementById("panelTask"),
+      taskRoleInput: document.getElementById("taskRoleInput"),
+      taskRoleError: document.getElementById("taskRoleError"),
+      panelFollowup: document.getElementById("panelFollowup"),
+      followedCommittee: document.getElementById("followedCommittee"),
+      followedCommitteeError: document.getElementById("followedCommitteeError"),
+      followupDetails: document.getElementById("followupDetails"),
+      followupDetailsError: document.getElementById("followupDetailsError"),
+      fullName: document.getElementById("fullName"),
+      fullNameError: document.getElementById("fullNameError"),
+      whatsappPhone: document.getElementById("whatsappPhone"),
+      whatsappPhoneError: document.getElementById("whatsappPhoneError"),
+      phoneHint: document.getElementById("phoneHint"),
+      eventShift: document.getElementById("eventShift"),
+      eventShiftError: document.getElementById("eventShiftError"),
+      panelSortingFair: document.getElementById("panelSortingFair"),
+      sortingFairGrid: document.getElementById("sortingFairGrid"),
+      sortingFairRadios: document.querySelectorAll('input[name="sortingFairType"]'),
+      sortingFairError: document.getElementById("sortingFairError"),
+      panelPublicity: document.getElementById("panelPublicity"),
+      publicityModeGrid: document.getElementById("publicityModeGrid"),
+      publicityModeRadios: document.querySelectorAll('input[name="publicityMode"]'),
+      publicityModeError: document.getElementById("publicityModeError"),
+      publicityDetailWrap: document.getElementById("publicityDetailWrap"),
+      publicityDetailLabelText: document.getElementById("publicityDetailLabelText"),
+      publicityDetailInput: document.getElementById("publicityDetailInput"),
+      publicityDetailError: document.getElementById("publicityDetailError"),
+      panelTextSubfield: document.getElementById("panelTextSubfield"),
+      textSubfieldLabelText: document.getElementById("textSubfieldLabelText"),
+      textSubfieldInput: document.getElementById("textSubfieldInput"),
+      textSubfieldError: document.getElementById("textSubfieldError"),
+      notes: document.getElementById("notes"),
+      notesError: document.getElementById("notesError"),
+      isConfidential: document.getElementById("isConfidential"),
+      notesCounter: document.getElementById("notesCounter"),
+      submitBtn: document.getElementById("submitBtn"),
+      submitBtnText: document.getElementById("submitBtnText"),
+      alertBanner: document.getElementById("alertBanner"),
+      alertIcon: document.getElementById("alertIcon"),
+      alertTitle: document.getElementById("alertTitle"),
+      alertText: document.getElementById("alertText"),
+      alertCloseBtn: document.getElementById("alertCloseBtn"),
+      recentList: document.getElementById("recentList"),
+      adminModal: document.getElementById("adminModal"),
+      adminModalTitleText: document.getElementById("adminModalTitleText"),
+      cancelAuthBtn: document.getElementById("cancelAuthBtn"),
+      adminTotalCount: document.getElementById("adminTotalCount"),
+      adminSecretCount: document.getElementById("adminSecretCount"),
+      adminShownCount: document.getElementById("adminShownCount"),
+      adminEventFilter: document.getElementById("adminEventFilter"),
+      adminCommitteeFilter: document.getElementById("adminCommitteeFilter"),
+      adminSearch: document.getElementById("adminSearch"),
+      adminFilterBtns: document.querySelectorAll(".admin-seg-btn"),
+      copyDataBtn: document.getElementById("copyDataBtn"),
+      exportCsvBtn: document.getElementById("exportCsvBtn"),
+      openAdminBtn: document.getElementById("openAdminBtn"),
+      adminModalBackdrop: document.getElementById("adminModalBackdrop"),
+      closeAdminBtn: document.getElementById("closeAdminBtn"),
+      adminAuthForm: document.getElementById("adminAuthForm"),
+      adminPasswordInput: document.getElementById("adminPasswordInput"),
+      adminPasswordError: document.getElementById("adminPasswordError"),
+      adminControlsView: document.getElementById("adminControlsView"),
+      adminStatusMsg: document.getElementById("adminStatusMsg"),
+      requestResetBtn: document.getElementById("requestResetBtn"),
+      confirmResetBox: document.getElementById("confirmResetBox"),
+      confirmResetBtn: document.getElementById("confirmResetBtn"),
+      cancelResetBtn: document.getElementById("cancelResetBtn"),
+      restoreDemoBtn: document.getElementById("restoreDemoBtn"),
+      lockAdminBtn: document.getElementById("lockAdminBtn")
+    };
+
+    let currentDisplayedTotal = 0;
+    let memoryRecords = null;
+    let adminUnlocked = false;
+    let adminPassword = ""; // في الذاكرة فقط، تُمسح عند الإغلاق
+    let adminRecords = [];
+    let adminFilters = { mode: "all", event: "", committee: "", query: "" };
+    let adminSource = "local"; // local | server | local-fallback
+
+    function createEmptyShiftCounts() {
+      const counts = {};
+      EVENTS.forEach((ev) => { counts[ev] = 0; });
+      return counts;
+    }
+
+    function normalizeDigits(value) {
+      const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+      const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+      return String(value || "")
+        .replace(/[٠-٩]/g, (d) => String(arabicDigits.indexOf(d)))
+        .replace(/[۰-۹]/g, (d) => String(persianDigits.indexOf(d)));
+    }
+
+    function normalizeEgyptianPhone(rawValue) {
+      let cleaned = normalizeDigits(rawValue).replace(/[\s\-().+]/g, "");
+      if (cleaned.startsWith("0020")) cleaned = "0" + cleaned.slice(4);
+      else if (cleaned.startsWith("20") && cleaned.length === 12) cleaned = "0" + cleaned.slice(2);
+      return cleaned;
+    }
+
+    function isValidEgyptianPhone(phone) {
+      return /^01[0125]\d{8}$/.test(phone);
+    }
+
+    function maskPhone(phone) {
+      if (!phone || phone.length < 11) return phone;
+      return `${phone.slice(0, 4)} ••• ${phone.slice(-3)}`;
+    }
+
+    function getInitials(name) {
+      const parts = name.trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return "م";
+      return parts.length === 1 ? parts[0][0] : `${parts[0][0]}${parts[1][0]}`;
+    }
+
+    function formatRelativeTime(isoDate) {
+      const diffMs = Date.now() - new Date(isoDate).getTime();
+      const mins = Math.max(0, Math.floor(diffMs / 60000));
+      if (mins < 1) return "الآن";
+      if (mins === 1) return "منذ دقيقة";
+      if (mins === 2) return "منذ دقيقتين";
+      if (mins <= 10) return `منذ ${mins} دقائق`;
+      if (mins < 60) return `منذ ${mins} دقيقة`;
+      const hours = Math.floor(mins / 60);
+      if (hours === 1) return "منذ ساعة";
+      if (hours === 2) return "منذ ساعتين";
+      if (hours <= 10) return `منذ ${hours} ساعات`;
+      return `منذ ${hours} ساعة`;
+    }
+
+    function loadDemoRecords() {
+      if (Array.isArray(memoryRecords)) return [...memoryRecords];
+      try {
+        const stored = localStorage.getItem(CONFIG.STORAGE_KEY);
+        if (stored !== null) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) {
+            memoryRecords = parsed;
+            return [...parsed];
+          }
+        }
+      } catch (_) {}
+      memoryRecords = [...SEED_RECORDS];
+      return [...memoryRecords];
+    }
+
+    function saveDemoRecords(records) {
+      memoryRecords = [...records];
+      try {
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(records));
+      } catch (_) {}
+    }
+
+    function computeDemoSummary(records) {
+      const shiftCounts = createEmptyShiftCounts();
+      records.forEach((r) => {
+        if (Object.prototype.hasOwnProperty.call(shiftCounts, r.shift)) {
+          shiftCounts[r.shift] += 1;
+        }
+      });
+      return {
+        total: records.length,
+        shiftCounts
+      };
+    }
+
+    function mergeRemoteVolunteers(remote) {
+      if (!remote || typeof remote !== "object") return;
+      Object.keys(remote).forEach((committee) => {
+        const names = remote[committee];
+        if (!Array.isArray(names)) return;
+        if (!Array.isArray(VOLUNTEERS_BY_COMMITTEE[committee])) VOLUNTEERS_BY_COMMITTEE[committee] = [];
+        const list = VOLUNTEERS_BY_COMMITTEE[committee];
+        const seen = new Set(list.map((n) => normalizeArabic(n)));
+        names.forEach((n) => {
+          const clean = String(n || "").trim().replace(/\s+/g, " ");
+          const key = normalizeArabic(clean);
+          if (clean && !seen.has(key)) {
+            seen.add(key);
+            list.push(clean);
+          }
+        });
+      });
+    }
+
+    // الإحصائيات: من الشيت لو APPS_SCRIPT_URL مملوء (مع تحديث قائمة الأسماء)، وإلا من الحفظ المحلي
+    async function fetchAttendanceData() {
+      const local = computeDemoSummary(loadDemoRecords());
+      if (!APPS_SCRIPT_URL) return local;
+      try {
+        const response = await fetch(APPS_SCRIPT_URL);
+        if (!response.ok) throw new Error("تعذر الاتصال بجدول البيانات");
+        const data = await response.json();
+        mergeRemoteVolunteers(data.volunteers || data.namesByCommittee);
+        if (data && typeof data.total === "number" && data.shiftCounts) return data;
+      } catch (err) {
+        console.error(err);
+      }
+      return local;
+    }
+
+    async function submitAttendanceRecord(payload) {
+      const records = loadDemoRecords();
+      const isDuplicate = records.some(
+        (item) =>
+          item.whatsapp === payload.whatsapp &&
+          item.shift === payload.shift &&
+          (item.eventDate || "") === payload.eventDate
+      );
+      if (isDuplicate) {
+        return { ok: false, duplicate: true };
+      }
+
+      let serverResult = null;
+      if (APPS_SCRIPT_URL) {
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error("تعذر حفظ البيانات في الشيت");
+        try {
+          serverResult = await response.json();
+        } catch (_) {
+          serverResult = null;
+        }
+        if (serverResult && serverResult.duplicate) return { ok: false, duplicate: true };
+        if (serverResult && serverResult.ok === false) {
+          throw new Error(serverResult.error || "تعذر حفظ البيانات في الشيت");
+        }
+      } else {
+        await new Promise((resolve) => setTimeout(resolve, 420));
+      }
+
+      // الحفظ المحلي (للوحة المسؤولين) يفضل شغال في كل الأحوال
+      const newRecord = {
+        id: "rec-" + Date.now(),
+        ...payload,
+        createdAt: payload.submittedAt,
+        isNew: true
+      };
+      const updatedRecords = [newRecord, ...records];
+      saveDemoRecords(updatedRecords);
+      const summary = computeDemoSummary(updatedRecords);
+      const useServerStats = serverResult && typeof serverResult.total === "number" && serverResult.shiftCounts;
+      return {
+        ok: true,
+        record: newRecord,
+        total: useServerStats ? serverResult.total : summary.total,
+        shiftCounts: useServerStats ? serverResult.shiftCounts : summary.shiftCounts
+      };
+    }
+
+    function animateCounter(targetValue, bump = false) {
+      const startValue = currentDisplayedTotal;
+      const duration = bump ? 360 : 550;
+      const startTime = performance.now();
+
+      if (bump) {
+        elements.totalRegistered.classList.add("bump");
+        setTimeout(() => elements.totalRegistered.classList.remove("bump"), 360);
+      }
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.round(startValue + (targetValue - startValue) * eased);
+        elements.totalRegistered.textContent = value.toLocaleString("en-US");
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          currentDisplayedTotal = targetValue;
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function normalizeArabic(value) {
+      return String(value || "")
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+        .replace(/[أإآٱ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+    }
+
+    function participationInfo(rec) {
+      const t = rec.participationType || "";
+      if (t === PARTICIPATION.TASK) return { cls: "is-task", label: "تاسك (مسؤولية)" };
+      if (t === PARTICIPATION.FOLLOWUP) return { cls: "is-followup", label: "متابعة أونلاين" };
+      if (t) return { cls: "is-event", label: "إيفنت (حضور عادي)" };
+      return null;
+    }
+
+    function formatEventDate(dateStr) {
+      if (!dateStr) return "";
+      const d = new Date(dateStr + "T00:00:00");
+      if (isNaN(d.getTime())) return dateStr;
+      try {
+        return d.toLocaleDateString("ar-EG-u-nu-latn", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      } catch (_) {
+        return dateStr;
+      }
+    }
+
+    function renderRecentList(records) {
+      adminRecords = Array.isArray(records) ? records : [];
+      const secretCount = adminRecords.filter((r) => r.isConfidential).length;
+      elements.adminTotalCount.textContent = adminRecords.length;
+      elements.adminSecretCount.textContent = secretCount;
+      elements.requestResetBtn.textContent = `أرشفة وتصفير الحدث (${adminRecords.length})`;
+      renderAdminList();
+    }
+
+    function getFilteredAdminRecords() {
+      const q = normalizeDigits(adminFilters.query).trim().toLowerCase();
+      return adminRecords.filter((r) => {
+        if (adminFilters.mode === "secret" && !r.isConfidential) return false;
+        if (adminFilters.event && r.shift !== adminFilters.event) return false;
+        if (adminFilters.committee && r.committee !== adminFilters.committee) return false;
+        if (q) {
+          const hay = (normalizeDigits(r.fullName || "") + " " + normalizeDigits(r.whatsapp || "")).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function formatAbsoluteTime(iso) {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      try {
+        return d.toLocaleString("ar-EG-u-nu-latn", { dateStyle: "medium", timeStyle: "short" });
+      } catch (_) {
+        return d.toLocaleString();
+      }
+    }
+
+    function renderAdminList() {
+      const list = getFilteredAdminRecords();
+      elements.adminShownCount.textContent = list.length;
+
+      if (list.length === 0) {
+        elements.recentList.innerHTML = adminRecords.length === 0
+          ? `<li class="admin-empty">لا توجد تسجيلات حالياً — العداد (0) وجاهز لاستقبال تسجيلات الحدث الجديد.</li>`
+          : `<li class="admin-empty">لا توجد نتائج مطابقة للتصفية الحالية.</li>`;
+        return;
+      }
+
+      elements.recentList.innerHTML = list
+        .map((rec) => {
+          const isAccent = rec.shift === "كرنفال فرحه" || rec.shift === "فرز ومعرض";
+          const part = participationInfo(rec);
+          const chips = [
+            rec.committee ? `<span class="admin-chip is-committee">${escapeHtml(rec.committee)}</span>` : "",
+            rec.eventDate ? `<span class="admin-chip is-date">📅 ${escapeHtml(formatEventDate(rec.eventDate))}</span>` : "",
+            part ? `<span class="admin-chip ${part.cls}">${escapeHtml(part.label)}</span>` : "",
+            rec.isConfidential ? `<span class="admin-secret-badge">🔒 سري</span>` : ""
+          ].join("");
+
+          const taskHtml = rec.participationType === PARTICIPATION.TASK && rec.taskRole
+            ? `<div class="admin-line"><strong>المسؤولية:</strong> ${escapeHtml(rec.taskRole)}</div>`
+            : "";
+          const followupHtml = rec.participationType === PARTICIPATION.FOLLOWUP
+            ? `<div class="admin-followup-box"><strong>اللجنة المتابَعة:</strong> ${escapeHtml(rec.followedCommittee || "—")}<br><strong>التفاصيل:</strong> ${escapeHtml(rec.followupDetails || "—")}</div>`
+            : "";
+          const subDetailHtml = rec.subDetail
+            ? `<div class="recent-subdetail">${escapeHtml(rec.subDetail)}</div>`
+            : "";
+          const feedbackHtml = rec.notes
+            ? `<div class="recent-feedback ${rec.isConfidential ? "is-secret" : ""}">${rec.isConfidential ? "🔒 " : "💬 "}${escapeHtml(rec.notes)}</div>`
+            : "";
+          const abs = formatAbsoluteTime(rec.createdAt);
+          return `
+            <li class="admin-card ${rec.isConfidential ? "is-secret" : ""}">
+              <div class="admin-card-top">
+                <div class="admin-card-person">
+                  <div class="avatar-circle" aria-hidden="true">${escapeHtml(getInitials(rec.fullName))}</div>
+                  <div>
+                    <div class="admin-card-name">${escapeHtml(rec.fullName)}</div>
+                    <div class="admin-card-phone" dir="ltr">${escapeHtml(rec.whatsapp || "")}</div>
+                  </div>
+                </div>
+                <span class="shift-badge ${isAccent ? "accent" : ""}">${escapeHtml(rec.shift)}</span>
+              </div>
+              <div class="admin-chips">${chips}</div>
+              ${subDetailHtml}
+              ${taskHtml}
+              ${followupHtml}
+              ${feedbackHtml}
+              <div class="admin-card-time">🕒 وقت التسجيل: ${escapeHtml(abs)}${abs ? " • " : ""}${escapeHtml(formatRelativeTime(rec.createdAt))}</div>
+            </li>
+          `;
+        })
+        .join("");
+    }
+
+    function clearAdminLog() {
+      adminRecords = [];
+      adminFilters = { mode: "all", event: "", committee: "", query: "" };
+      elements.recentList.innerHTML = "";
+      elements.adminTotalCount.textContent = "0";
+      elements.adminSecretCount.textContent = "0";
+      elements.adminShownCount.textContent = "0";
+      elements.adminEventFilter.value = "";
+      elements.adminCommitteeFilter.value = "";
+      elements.adminSearch.value = "";
+      elements.adminFilterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+    }
+
+    async function adminRequest(action) {
+      const response = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({ action, password: adminPassword })
+      });
+      const data = await response.json();
+      if (!data || !data.ok) throw new Error((data && data.error) || "unauthorized");
+      return data;
+    }
+
+    // سجل المسؤولين: من الشيت لو متاح (مع إكمال الحقول الجديدة من الحفظ المحلي)، وإلا من الحفظ المحلي
+    async function fetchAdminRecords() {
+      adminSource = "local";
+      const local = loadDemoRecords();
+      if (APPS_SCRIPT_URL) {
+        try {
+          const data = await adminRequest("adminLog");
+          adminSource = "server";
+          return (data.records || []).map((r) => {
+            const l = local.find((x) => x.whatsapp === r.whatsapp && x.shift === r.shift);
+            return l ? { ...l, ...r } : r;
+          });
+        } catch (err) {
+          console.error(err);
+          adminSource = "local-fallback";
+        }
+      }
+      return local;
+    }
+
+    async function refreshAdminLog() {
+      if (!adminUnlocked) return;
+      try {
+        renderRecentList(await fetchAdminRecords());
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // ---- تصدير / نسخ ----
+    function buildExportRows() {
+      const header = [
+        "وقت التسجيل", "اللجنة", "الاسم", "رقم التليفون", "تاريخ الحدث", "الحدث", "التفاصيل",
+        "نوع المشاركة", "نوع المسؤولية", "اللجنة المتابَعة", "تفاصيل المتابعة", "الفيدباك / الملاحظات", "سري؟"
+      ];
+      const rows = adminRecords.map((r) => [
+        formatAbsoluteTime(r.createdAt) || r.createdAt || "",
+        r.committee || "",
+        r.fullName || "",
+        r.whatsapp || "",
+        r.eventDate || "",
+        r.shift || "",
+        r.subDetail || "",
+        r.participationType || "",
+        r.taskRole || "",
+        r.followedCommittee || "",
+        r.followupDetails || "",
+        r.notes || "",
+        r.isConfidential ? "سري" : "عادي"
+      ]);
+      return [header, ...rows];
+    }
+
+    const PHONE_COL = 3;
+
+    function toCsv(rows) {
+      const esc = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+      return rows
+        .map((row, i) => row.map((cell, c) => (i > 0 && c === PHONE_COL && cell ? '="' + cell + '"' : esc(cell))).join(","))
+        .join("\r\n");
+    }
+
+    function toTsv(rows) {
+      return rows
+        .map((row, i) =>
+          row.map((cell, c) => {
+            const t = String(cell).replace(/[\t\r\n]+/g, " ");
+            return i > 0 && c === PHONE_COL && t ? "'" + t : t;
+          }).join("\t")
+        )
+        .join("\n");
+    }
+
+    async function copyToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+    }
+
+    function highlightShiftStat(selectedShift) {
+      elements.shiftStats.forEach((box) => {
+        box.classList.toggle("active-highlight", box.dataset.shift === selectedShift);
+      });
+    }
+
+    function applyStatsToUI(data, bump = false) {
+      animateCounter(Number(data.total) || 0, bump);
+      const counts = data.shiftCounts || {};
+      elements.countSortingFair.textContent = counts["فرز ومعرض"] ?? 0;
+      elements.countPublicity.textContent = counts["دعاية"] ?? 0;
+      elements.countTrip.textContent = counts["رحلة"] ?? 0;
+      elements.countMeeting.textContent = counts["اجتماع النشاط"] ?? 0;
+      elements.countCarnival.textContent = counts["كرنفال فرحه"] ?? 0;
+      elements.countFamily.textContent = counts["يوم عيله"] ?? 0;
+      elements.countClasses.textContent = counts["حصص"] ?? 0;
+      elements.countPark.textContent = counts["خروجه الحديقة"] ?? 0;
+
+      refreshAdminLog();
+    }
+
+    async function refreshUI(bump = false) {
+      if (APPS_SCRIPT_URL) {
+        elements.restoreDemoBtn.classList.add("hidden-block");
+        elements.dataSourceBadge.textContent = "متصل بـ Google Sheets";
+        elements.lastUpdatedText.textContent = "تحديث مباشر للحدث الحالي";
+      }
+      try {
+        const data = await fetchAttendanceData();
+        applyStatsToUI(data, bump);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // إظهار وإخفاء الحقول الفرعية الذكية وتصفير قيم الخانات المخفية
+    function updateConditionalSubfields(selectedShift) {
+      elements.panelSortingFair.classList.remove("visible");
+      elements.panelPublicity.classList.remove("visible");
+      elements.panelTextSubfield.classList.remove("visible");
+      elements.publicityDetailWrap.classList.remove("visible");
+
+      // مسح القيم والأخطاء في الحقول المخفية حتى لا تعرقل التسليم أبداً
+      elements.sortingFairRadios.forEach((r) => { r.checked = false; });
+      elements.publicityModeRadios.forEach((r) => { r.checked = false; });
+      elements.publicityDetailInput.value = "";
+      elements.textSubfieldInput.value = "";
+      clearSubfieldErrors();
+
+      if (!selectedShift) return;
+
+      if (selectedShift === "فرز ومعرض") {
+        elements.panelSortingFair.classList.add("visible");
+      } else if (selectedShift === "دعاية") {
+        elements.panelPublicity.classList.add("visible");
+      } else if (TEXT_SUBFIELD_CONFIG[selectedShift]) {
+        const cfg = TEXT_SUBFIELD_CONFIG[selectedShift];
+        elements.textSubfieldLabelText.textContent = cfg.label;
+        elements.textSubfieldInput.placeholder = cfg.placeholder;
+        elements.panelTextSubfield.classList.add("visible");
+      }
+    }
+
+    // تحديث المربع الفرعي الثاني داخل الدعاية (أونلاين / أوفلاين)
+    function updatePublicitySubfield(mode) {
+      elements.publicityDetailInput.value = "";
+      setFieldError(elements.publicityDetailInput, elements.publicityDetailError, "");
+
+      const cfg = PUBLICITY_DETAIL_CONFIG[mode];
+      if (!cfg) {
+        elements.publicityDetailWrap.classList.remove("visible");
+        return;
+      }
+
+      elements.publicityDetailLabelText.textContent = cfg.label;
+      elements.publicityDetailInput.placeholder = cfg.placeholder;
+      elements.publicityDetailWrap.classList.add("visible");
+    }
+
+    function clearSubfieldErrors() {
+      elements.sortingFairGrid.classList.remove("is-invalid");
+      elements.sortingFairError.textContent = "";
+      elements.sortingFairError.classList.remove("visible");
+
+      elements.publicityModeGrid.classList.remove("is-invalid");
+      elements.publicityModeError.textContent = "";
+      elements.publicityModeError.classList.remove("visible");
+
+      setFieldError(elements.publicityDetailInput, elements.publicityDetailError, "");
+      setFieldError(elements.textSubfieldInput, elements.textSubfieldError, "");
+    }
+
+    function setFieldError(inputEl, errorEl, message) {
+      if (message) {
+        inputEl.classList.add("is-invalid");
+        errorEl.textContent = message;
+        errorEl.classList.add("visible");
+        if (inputEl === elements.whatsappPhone) {
+          elements.phoneHint.style.display = "none";
+        }
+      } else {
+        inputEl.classList.remove("is-invalid");
+        errorEl.textContent = "";
+        errorEl.classList.remove("visible");
+        if (inputEl === elements.whatsappPhone) {
+          elements.phoneHint.style.display = "inline";
+        }
+      }
+    }
+
+    function showBanner(type, title, text) {
+      elements.alertBanner.className = `alert-banner visible ${type}`;
+      elements.alertTitle.textContent = title;
+      elements.alertText.textContent = text;
+      if (type === "success") {
+        elements.alertIcon.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`;
+      } else {
+        elements.alertIcon.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+      }
+    }
+
+    function hideBanner() {
+      elements.alertBanner.classList.remove("visible");
+    }
+
+    function todayLocalISO() {
+      const d = new Date();
+      const p = (x) => String(x).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    }
+
+    function isKnownVolunteer(committee, name) {
+      const target = normalizeArabic(name);
+      return (VOLUNTEERS_BY_COMMITTEE[committee] || []).some((n) => normalizeArabic(n) === target);
+    }
+
+    function setGridError(gridEl, errorEl, message) {
+      gridEl.classList.toggle("is-invalid", !!message);
+      errorEl.textContent = message || "";
+      errorEl.classList.toggle("visible", !!message);
+    }
+
+    // ---- خيار متابعة أونلاين داخل قائمة الحدث / الشيفت (لجنة HR فقط) ----
+    let lastSelectedShift = "";
+
+    function updateEventShiftOptions() {
+      const isHR = elements.committee.value === HR_COMMITTEE;
+      let hrOption = Array.from(elements.eventShift.options).find((opt) => opt.value === HR_FOLLOWUP_SHIFT);
+
+      if (isHR) {
+        if (!hrOption) {
+          hrOption = document.createElement("option");
+          hrOption.value = HR_FOLLOWUP_SHIFT;
+          hrOption.textContent = HR_FOLLOWUP_SHIFT;
+          elements.eventShift.appendChild(hrOption);
+        }
+      } else {
+        if (elements.eventShift.value === HR_FOLLOWUP_SHIFT) {
+          elements.eventShift.value = "";
+          elements.eventShift.selectedIndex = 0;
+          lastSelectedShift = "";
+          setFieldError(elements.eventShift, elements.eventShiftError, "");
+          updateConditionalSubfields("");
+          highlightShiftStat("");
+        }
+        if (hrOption) {
+          hrOption.remove();
+        }
+      }
+    }
+
+    // ---- نوع المشاركة (إيفنت / تاسك / متابعة أونلاين لـ HR) ----
+    function getParticipation() {
+      const checked = elements.form.querySelector('input[name="participationType"]:checked');
+      return checked ? checked.value : "";
+    }
+
+    function updateParticipationOptions() {
+      const isHR = elements.committee.value === HR_COMMITTEE;
+      elements.followupChoice.classList.toggle("hidden-block", !isHR);
+      elements.participationGrid.classList.toggle("two-cols", !isHR);
+      if (!isHR && elements.partFollowup.checked) {
+        elements.partFollowup.checked = false;
+      }
+      updateParticipationPanels();
+    }
+
+    function updateParticipationPanels() {
+      const value = getParticipation();
+      const isTask = value === PARTICIPATION.TASK;
+      const isFollowup = value === PARTICIPATION.FOLLOWUP;
+      elements.panelTask.classList.toggle("visible", isTask);
+      elements.panelFollowup.classList.toggle("visible", isFollowup);
+
+      elements.taskRoleInput.required = isTask;
+      elements.followedCommittee.required = isFollowup;
+      elements.followupDetails.required = isFollowup;
+
+      // مسح قيم الخانات المخفية وأخطائها حتى لا تعطل التسليم
+      if (!isTask) {
+        elements.taskRoleInput.value = "";
+        setFieldError(elements.taskRoleInput, elements.taskRoleError, "");
+      }
+      if (!isFollowup) {
+        elements.followedCommittee.value = "";
+        elements.followedCommittee.selectedIndex = 0;
+        elements.followupDetails.value = "";
+        setFieldError(elements.followedCommittee, elements.followedCommitteeError, "");
+        setFieldError(elements.followupDetails, elements.followupDetailsError, "");
+      }
+    }
+
+    // ---- الإكمال التلقائي للأسماء حسب اللجنة ----
+    let suggestItems = [];
+    let suggestIndex = -1;
+
+    function hideNameSuggestions() {
+      elements.nameSuggestions.classList.remove("open");
+      elements.nameSuggestions.innerHTML = "";
+      elements.fullName.setAttribute("aria-expanded", "false");
+      suggestItems = [];
+      suggestIndex = -1;
+    }
+
+    function renderNameSuggestions() {
+      const committee = elements.committee.value;
+      if (!committee) { hideNameSuggestions(); return; }
+
+      const q = normalizeArabic(elements.fullName.value);
+      const all = VOLUNTEERS_BY_COMMITTEE[committee] || [];
+      suggestItems = all.filter((n) => !q || normalizeArabic(n).includes(q)).slice(0, 8);
+
+      // لو الاسم مكتوب كامل ومطابق تماماً لا داعي للقائمة
+      if (suggestItems.length === 0 || (suggestItems.length === 1 && normalizeArabic(suggestItems[0]) === q)) {
+        hideNameSuggestions();
+        return;
+      }
+
+      suggestIndex = -1;
+      elements.nameSuggestions.innerHTML = suggestItems
+        .map((n, i) => `<li class="suggest-item" role="option" data-index="${i}">${escapeHtml(n)}</li>`)
+        .join("");
+      elements.nameSuggestions.classList.add("open");
+      elements.fullName.setAttribute("aria-expanded", "true");
+    }
+
+    function chooseNameSuggestion(index) {
+      const name = suggestItems[index];
+      if (!name) return;
+      elements.fullName.value = name;
+      setFieldError(elements.fullName, elements.fullNameError, "");
+      hideNameSuggestions();
+    }
+
+    function moveSuggestion(step) {
+      if (!suggestItems.length) return;
+      suggestIndex = (suggestIndex + step + suggestItems.length) % suggestItems.length;
+      Array.from(elements.nameSuggestions.children).forEach((li, i) => {
+        li.classList.toggle("is-active", i === suggestIndex);
+        if (i === suggestIndex) li.scrollIntoView({ block: "nearest" });
+      });
+    }
+
+    // التحقق الشامل من كل الخانات الظاهرة فقط (الخانات المخفية لا توقف التسليم أبداً)
+    function validateForm() {
+      const missingFields = [];
+      let firstInvalidTarget = null;
+
+      function markInvalid(label, targetEl) {
+        missingFields.push(label);
+        if (!firstInvalidTarget) firstInvalidTarget = targetEl;
+      }
+
+      // 1) اللجنة
+      const committee = elements.committee.value;
+      if (!committee) {
+        setFieldError(elements.committee, elements.committeeError, "برجاء اختيار اللجنة");
+        markInvalid("اللجنة", elements.committee);
+      } else {
+        setFieldError(elements.committee, elements.committeeError, "");
+      }
+
+      // 2) الاسم (من القائمة أو ثلاثي لو متطوع جديد)
+      const rawName = elements.fullName.value.trim().replace(/\s+/g, " ");
+      const nameParts = rawName.split(" ").filter((p) => p.length >= 2);
+      if (!rawName) {
+        setFieldError(elements.fullName, elements.fullNameError, "برجاء إدخال الاسم ثلاثي");
+        markInvalid("الاسم ثلاثي", elements.fullName);
+      } else if (!isKnownVolunteer(committee, rawName) && nameParts.length < 3) {
+        setFieldError(elements.fullName, elements.fullNameError, "برجاء كتابة الاسم ثلاثي على الأقل (مثال: أحمد محمد محمود) أو اختاره من القائمة");
+        markInvalid("الاسم ثلاثي (3 أسماء)", elements.fullName);
+      } else {
+        setFieldError(elements.fullName, elements.fullNameError, "");
+      }
+
+      // 3) رقم الهاتف: 11 رقم بالظبط ويبدأ بـ 01 (أرقام فقط)
+      const phone = normalizeDigits(elements.whatsappPhone.value).trim();
+      if (!phone) {
+        setFieldError(elements.whatsappPhone, elements.whatsappPhoneError, "برجاء إدخال رقم الهاتف");
+        markInvalid("رقم الهاتف (واتساب)", elements.whatsappPhone);
+      } else if (!/^01\d{9}$/.test(phone)) {
+        const detail = /\D/.test(phone)
+          ? "اكتب أرقام فقط من غير مسافات أو حروف"
+          : "الرقم لازم يكون 11 رقم بالظبط ويبدأ بـ 01";
+        setFieldError(elements.whatsappPhone, elements.whatsappPhoneError, `رقم غير صحيح — ${detail}`);
+        markInvalid("رقم هاتف صحيح (11 رقم يبدأ بـ 01)", elements.whatsappPhone);
+      } else {
+        setFieldError(elements.whatsappPhone, elements.whatsappPhoneError, "");
+      }
+
+      // 4) الحدث / الشيفت + الحقول الفرعية الظاهرة فقط
+      const shift = elements.eventShift.value;
+      let subDetail = "";
+
+      if (!shift) {
+        setFieldError(elements.eventShift, elements.eventShiftError, "برجاء اختيار الحدث أو الشيفت");
+        markInvalid("الحدث / الشيفت", elements.eventShift);
+      } else {
+        setFieldError(elements.eventShift, elements.eventShiftError, "");
+
+        if (shift === "فرز ومعرض") {
+          const checked = elements.form.querySelector('input[name="sortingFairType"]:checked');
+          if (!checked) {
+            setGridError(elements.sortingFairGrid, elements.sortingFairError, "برجاء تحديد حضورك: فرز الكتب أم المعرض أم الاتنين");
+            markInvalid("اختيار (فرز الكتب / المعرض / الاتنين)", elements.sortingFairGrid);
+          } else {
+            setGridError(elements.sortingFairGrid, elements.sortingFairError, "");
+            subDetail = checked.value;
+          }
+        } else if (shift === "دعاية") {
+          const modeChecked = elements.form.querySelector('input[name="publicityMode"]:checked');
+          if (!modeChecked) {
+            setGridError(elements.publicityModeGrid, elements.publicityModeError, "برجاء اختيار نوع الدعاية: أونلاين أم أوفلاين");
+            markInvalid("نوع الدعاية (أونلاين / أوفلاين)", elements.publicityModeGrid);
+          } else {
+            setGridError(elements.publicityModeGrid, elements.publicityModeError, "");
+            const mode = modeChecked.value;
+            const detailCfg = PUBLICITY_DETAIL_CONFIG[mode];
+            const detailVal = elements.publicityDetailInput.value.trim();
+            if (!detailVal) {
+              setFieldError(elements.publicityDetailInput, elements.publicityDetailError, detailCfg.errorText);
+              markInvalid(detailCfg.label, elements.publicityDetailInput);
+            } else {
+              setFieldError(elements.publicityDetailInput, elements.publicityDetailError, "");
+              subDetail = `${mode} - ${detailVal}`;
+            }
+          }
+        } else if (TEXT_SUBFIELD_CONFIG[shift]) {
+          const cfg = TEXT_SUBFIELD_CONFIG[shift];
+          const textVal = elements.textSubfieldInput.value.trim();
+          if (!textVal) {
+            setFieldError(elements.textSubfieldInput, elements.textSubfieldError, cfg.errorText);
+            markInvalid(cfg.label, elements.textSubfieldInput);
+          } else {
+            setFieldError(elements.textSubfieldInput, elements.textSubfieldError, "");
+            subDetail = textVal;
+          }
+        }
+      }
+
+      // 5) تاريخ الحدث
+      const eventDate = elements.eventDate.value;
+      if (!eventDate) {
+        setFieldError(elements.eventDate, elements.eventDateError, "برجاء اختيار تاريخ الحدث اللي حضرته");
+        markInvalid("تاريخ الحدث", elements.eventDate);
+      } else if (eventDate > todayLocalISO()) {
+        setFieldError(elements.eventDate, elements.eventDateError, "تاريخ الحدث لا يمكن أن يكون في المستقبل");
+        markInvalid("تاريخ الحدث (غير صحيح)", elements.eventDate);
+      } else {
+        setFieldError(elements.eventDate, elements.eventDateError, "");
+      }
+
+      // 6) نوع المشاركة + الخانات الظاهرة تبعه
+      const participationType = getParticipation();
+      let taskRole = "";
+      let followedCommittee = "";
+      let followupDetails = "";
+
+      if (!participationType) {
+        setGridError(elements.participationGrid, elements.participationError, "برجاء اختيار نوع المشاركة");
+        markInvalid("نوع المشاركة", elements.participationGrid);
+      } else {
+        setGridError(elements.participationGrid, elements.participationError, "");
+
+        if (participationType === PARTICIPATION.TASK) {
+          taskRole = elements.taskRoleInput.value.trim();
+          if (!taskRole) {
+            setFieldError(elements.taskRoleInput, elements.taskRoleError, "برجاء كتابة نوع المسؤولية (مثال: مسؤول اليوم)");
+            markInvalid("نوع المسؤولية", elements.taskRoleInput);
+          } else {
+            setFieldError(elements.taskRoleInput, elements.taskRoleError, "");
+          }
+        } else if (participationType === PARTICIPATION.FOLLOWUP) {
+          followedCommittee = elements.followedCommittee.value;
+          followupDetails = elements.followupDetails.value.trim();
+          if (!followedCommittee) {
+            setFieldError(elements.followedCommittee, elements.followedCommitteeError, "برجاء اختيار اللجنة التي تمت متابعتها");
+            markInvalid("اللجنة التي تمت متابعتها", elements.followedCommittee);
+          } else {
+            setFieldError(elements.followedCommittee, elements.followedCommitteeError, "");
+          }
+          if (!followupDetails) {
+            setFieldError(elements.followupDetails, elements.followupDetailsError, "برجاء كتابة تفاصيل / طريقة المتابعة");
+            markInvalid("تفاصيل / طريقة المتابعة", elements.followupDetails);
+          } else {
+            setFieldError(elements.followupDetails, elements.followupDetailsError, "");
+          }
+        }
+      }
+
+      // 7) الفيدباك (إلزامي)
+      const feedbackText = elements.notes.value.trim();
+      if (!feedbackText) {
+        setFieldError(elements.notes, elements.notesError, "برجاء كتابة فيدباكك أو ملاحظتك (اكتب «لا يوجد» لو معندكش)");
+        markInvalid("فيدباك وملاحظات اليوم", elements.notes);
+      } else {
+        setFieldError(elements.notes, elements.notesError, "");
+      }
+
+      const isSecret = elements.isConfidential.checked;
+      const eventDetails = subDetail ? `${shift} - ${subDetail}` : shift;
+
+      return {
+        valid: missingFields.length === 0,
+        missingFields,
+        firstInvalidTarget,
+        payload: {
+          // الحقول الأساسية للربط مع Google Apps Script
+          name: rawName,
+          phone,
+          committee,
+          eventDate,
+          eventDetails,
+          participationType,
+          taskRole,
+          followedCommittee,
+          followupDetails,
+          feedback: feedbackText,
+          isSecret,
+          submittedAt: new Date().toISOString(),
+          // أسماء الحقول القديمة (متوافقة مع Code.gs الحالي ولوحة المسؤولين)
+          fullName: rawName,
+          whatsapp: phone,
+          shift,
+          subDetail,
+          notes: feedbackText,
+          isConfidential: isSecret
+        }
+      };
+    }
+
+    // مستمعو الأحداث في النموذج
+    elements.committee.addEventListener("change", () => {
+      setFieldError(elements.committee, elements.committeeError, "");
+      updateEventShiftOptions();
+      updateParticipationOptions();
+      if (document.activeElement === elements.fullName) renderNameSuggestions();
+      else hideNameSuggestions();
+    });
+
+    elements.fullName.addEventListener("input", () => {
+      if (elements.fullName.classList.contains("is-invalid")) {
+        setFieldError(elements.fullName, elements.fullNameError, "");
+      }
+      renderNameSuggestions();
+    });
+    elements.fullName.addEventListener("focus", renderNameSuggestions);
+    elements.fullName.addEventListener("blur", () => setTimeout(hideNameSuggestions, 150));
+    elements.fullName.addEventListener("keydown", (e) => {
+      if (!elements.nameSuggestions.classList.contains("open")) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); moveSuggestion(1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); moveSuggestion(-1); }
+      else if (e.key === "Enter" && suggestIndex >= 0) { e.preventDefault(); chooseNameSuggestion(suggestIndex); }
+      else if (e.key === "Escape") { hideNameSuggestions(); }
+    });
+    // pointerdown قبل blur عشان الاختيار يشتغل على الموبايل واللمس
+    elements.nameSuggestions.addEventListener("pointerdown", (e) => {
+      const li = e.target.closest(".suggest-item");
+      if (!li) return;
+      e.preventDefault();
+      chooseNameSuggestion(Number(li.dataset.index));
+    });
+
+    elements.whatsappPhone.addEventListener("input", (e) => {
+      const digitsOnly = normalizeDigits(e.target.value).replace(/\D/g, "").slice(0, 11);
+      if (digitsOnly !== e.target.value) e.target.value = digitsOnly;
+      if (elements.whatsappPhone.classList.contains("is-invalid")) {
+        setFieldError(elements.whatsappPhone, elements.whatsappPhoneError, "");
+      }
+    });
+    elements.whatsappPhone.addEventListener("blur", () => {
+      const v = elements.whatsappPhone.value;
+      if (v && !/^01\d{9}$/.test(v)) {
+        setFieldError(elements.whatsappPhone, elements.whatsappPhoneError, "رقم غير صحيح — الرقم لازم يكون 11 رقم بالظبط ويبدأ بـ 01");
+      }
+    });
+
+    elements.eventShift.addEventListener("change", () => {
+      const value = elements.eventShift.value;
+      const wasHRFollowup = lastSelectedShift === HR_FOLLOWUP_SHIFT;
+      lastSelectedShift = value;
+
+      setFieldError(elements.eventShift, elements.eventShiftError, "");
+      updateConditionalSubfields(value);
+      highlightShiftStat(value);
+
+      if (value === HR_FOLLOWUP_SHIFT && elements.committee.value === HR_COMMITTEE) {
+        elements.partFollowup.checked = true;
+        setGridError(elements.participationGrid, elements.participationError, "");
+        updateParticipationPanels();
+      } else if (wasHRFollowup && elements.partFollowup.checked) {
+        elements.partFollowup.checked = false;
+        updateParticipationPanels();
+      }
+    });
+
+    elements.sortingFairRadios.forEach((radio) => {
+      radio.addEventListener("change", () => setGridError(elements.sortingFairGrid, elements.sortingFairError, ""));
+    });
+
+    elements.publicityModeRadios.forEach((radio) => {
+      radio.addEventListener("change", () => {
+        setGridError(elements.publicityModeGrid, elements.publicityModeError, "");
+        updatePublicitySubfield(radio.value);
+      });
+    });
+
+    elements.publicityDetailInput.addEventListener("input", () => {
+      if (elements.publicityDetailInput.classList.contains("is-invalid")) {
+        setFieldError(elements.publicityDetailInput, elements.publicityDetailError, "");
+      }
+    });
+
+    elements.textSubfieldInput.addEventListener("input", () => {
+      if (elements.textSubfieldInput.classList.contains("is-invalid")) {
+        setFieldError(elements.textSubfieldInput, elements.textSubfieldError, "");
+      }
+    });
+
+    function handleDatePickerOpen() {
+      try {
+        this.showPicker?.();
+      } catch (_) {}
+    }
+    elements.eventDate.addEventListener("click", handleDatePickerOpen);
+    elements.eventDate.addEventListener("focus", handleDatePickerOpen);
+    elements.eventDate.addEventListener("change", () => setFieldError(elements.eventDate, elements.eventDateError, ""));
+
+    elements.participationRadios.forEach((radio) => {
+      radio.addEventListener("change", () => {
+        setGridError(elements.participationGrid, elements.participationError, "");
+        updateParticipationPanels();
+      });
+    });
+    elements.taskRoleInput.addEventListener("input", () => setFieldError(elements.taskRoleInput, elements.taskRoleError, ""));
+    elements.followedCommittee.addEventListener("change", () => setFieldError(elements.followedCommittee, elements.followedCommitteeError, ""));
+    elements.followupDetails.addEventListener("input", () => setFieldError(elements.followupDetails, elements.followupDetailsError, ""));
+
+    elements.notes.addEventListener("input", () => {
+      elements.notesCounter.textContent = `${elements.notes.value.length} / 250`;
+      if (elements.notes.classList.contains("is-invalid")) {
+        setFieldError(elements.notes, elements.notesError, "");
+      }
+    });
+
+    elements.alertCloseBtn.addEventListener("click", hideBanner);
+
+    // تاريخ الحدث لا يتعدى النهاردة
+    elements.eventDate.max = todayLocalISO();
+
+    let isSubmitting = false;
+
+    elements.form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isSubmitting) return; // منع الإرسال المكرر
+      hideBanner();
+
+      const { valid, missingFields, firstInvalidTarget, payload } = validateForm();
+      if (!valid) {
+        showBanner(
+          "error",
+          "برجاء استكمال البيانات المطلوبة أولاً",
+          `الخانات الناقصة أو غير المكتملة: ${missingFields.join(" • ")}`
+        );
+        if (firstInvalidTarget) {
+          firstInvalidTarget.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (typeof firstInvalidTarget.focus === "function" && firstInvalidTarget.tagName !== "DIV") {
+            firstInvalidTarget.focus({ preventScroll: true });
+          }
+        }
+        return;
+      }
+
+      // تعطيل الزر فوراً لحد ما ينتهي الإرسال
+      isSubmitting = true;
+      elements.submitBtn.disabled = true;
+      elements.submitBtn.classList.add("is-loading");
+      elements.submitBtnText.textContent = "جاري التسجيل...";
+
+      try {
+        const result = await submitAttendanceRecord(payload);
+
+        if (result.duplicate) {
+          showBanner(
+            "warning",
+            "هذا الرقم مسجّل بالفعل في هذا الحدث",
+            `تم العثور على تسجيل سابق للرقم ${payload.phone} في (${payload.shift}) بتاريخ ${payload.eventDate}.`
+          );
+        } else {
+          const firstName = payload.name.split(" ")[0];
+          showBanner(
+            "success",
+            `تم تسجيل حضورك بنجاح يا ${firstName}!`,
+            `تم توثيق حضورك في "${payload.eventDetails}" بتاريخ ${payload.eventDate} — نشاط محو الأمية (فرع مدينة نصر).`
+          );
+
+          // تفريغ الحقول بعد النجاح
+          elements.form.reset();
+          lastSelectedShift = "";
+          elements.notesCounter.textContent = "0 / 250";
+          updateEventShiftOptions();
+          updateConditionalSubfields("");
+          updateParticipationOptions();
+          hideNameSuggestions();
+
+          if (typeof result.total === "number" && result.shiftCounts) {
+            applyStatsToUI(result, true);
+          } else {
+            await refreshUI(true);
+          }
+
+          highlightShiftStat(payload.shift);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      } catch (err) {
+        showBanner(
+          "warning",
+          "حدث خطأ أثناء التسجيل",
+          "برجاء المحاولة مرة أخرى بعد لحظات."
+        );
+      } finally {
+        isSubmitting = false;
+        elements.submitBtn.disabled = false;
+        elements.submitBtn.classList.remove("is-loading");
+        elements.submitBtnText.textContent = "تأكيد تسجيل الحضور";
+      }
+    });
+
+    /* ======================================================================
+     * دخول المسؤولين: سجل الحدث + أرشفة/تصفير الحدث (مخفيان تماماً عن المتطوعين)
+     * ==================================================================== */
+    function setModalOpenClass(isOpen) {
+      document.documentElement.classList.toggle("modal-open", isOpen);
+      document.body.classList.toggle("modal-open", isOpen);
+    }
+
+    function openAdminModal() {
+      adminUnlocked = false;
+      adminPassword = "";
+      clearAdminLog();
+      elements.adminStatusMsg.classList.remove("visible");
+      elements.confirmResetBox.classList.remove("visible");
+      elements.adminPasswordInput.value = "";
+      setFieldError(elements.adminPasswordInput, elements.adminPasswordError, "");
+      elements.adminModal.classList.remove("is-wide");
+      elements.adminModalTitleText.textContent = "دخول المسؤولين";
+      elements.adminAuthForm.classList.remove("hidden-block");
+      elements.adminControlsView.classList.add("hidden-block");
+      elements.adminModalBackdrop.classList.add("open");
+      setModalOpenClass(true);
+      setTimeout(() => elements.adminPasswordInput.focus(), 60);
+    }
+
+    // الإغلاق يقفل الجلسة ويمسح السجل من الصفحة بالكامل ويرجّع صفحة التسجيل العادية
+    function closeAdminModal() {
+      adminUnlocked = false;
+      adminPassword = "";
+      clearAdminLog();
+      elements.adminPasswordInput.value = "";
+      elements.adminModalBackdrop.classList.remove("open");
+      elements.confirmResetBox.classList.remove("visible");
+      elements.adminModal.classList.remove("is-wide");
+      elements.adminAuthForm.classList.remove("hidden-block");
+      elements.adminControlsView.classList.add("hidden-block");
+      setModalOpenClass(false);
+    }
+
+    function showAdminStatus(msg) {
+      elements.adminStatusMsg.textContent = msg;
+      elements.adminStatusMsg.classList.add("visible");
+    }
+
+    function populateAdminFilters() {
+      [...EVENTS, HR_FOLLOWUP_SHIFT].forEach((ev) => {
+        const opt = document.createElement("option");
+        opt.value = ev;
+        opt.textContent = ev;
+        elements.adminEventFilter.appendChild(opt);
+      });
+      COMMITTEES.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        elements.adminCommitteeFilter.appendChild(opt);
+      });
+    }
+    populateAdminFilters();
+
+    elements.openAdminBtn.addEventListener("click", openAdminModal);
+    elements.closeAdminBtn.addEventListener("click", closeAdminModal);
+    elements.cancelAuthBtn.addEventListener("click", closeAdminModal);
+    elements.adminModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === elements.adminModalBackdrop && !adminUnlocked) closeAdminModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && elements.adminModalBackdrop.classList.contains("open")) {
+        closeAdminModal();
+      }
+    });
+
+    elements.adminAuthForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const entered = normalizeDigits(elements.adminPasswordInput.value).trim();
+      if (!entered) {
+        setFieldError(elements.adminPasswordInput, elements.adminPasswordError, "اكتب كلمة المرور");
+        return;
+      }
+      if (entered !== CONFIG.ADMIN_PASSCODE) {
+        setFieldError(elements.adminPasswordInput, elements.adminPasswordError, "كلمة المرور غير صحيحة");
+        elements.adminPasswordInput.focus();
+        return;
+      }
+      adminPassword = entered;
+      const records = await fetchAdminRecords();
+      adminUnlocked = true;
+      setFieldError(elements.adminPasswordInput, elements.adminPasswordError, "");
+      elements.adminPasswordInput.value = "";
+      elements.adminAuthForm.classList.add("hidden-block");
+      elements.adminControlsView.classList.remove("hidden-block");
+      elements.adminModal.classList.add("is-wide");
+      elements.adminModalTitleText.textContent = "لوحة المسؤولين";
+      renderRecentList(records);
+      if (adminSource === "local-fallback") {
+        showAdminStatus("تعذر جلب البيانات من الشيت — المعروض هو بيانات هذا الجهاز فقط.");
+      }
+    });
+
+    // ---- الفلاتر ----
+    elements.adminFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        adminFilters.mode = btn.dataset.filter;
+        elements.adminFilterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        renderAdminList();
+      });
+    });
+    elements.adminEventFilter.addEventListener("change", () => {
+      adminFilters.event = elements.adminEventFilter.value;
+      renderAdminList();
+    });
+    elements.adminCommitteeFilter.addEventListener("change", () => {
+      adminFilters.committee = elements.adminCommitteeFilter.value;
+      renderAdminList();
+    });
+    elements.adminSearch.addEventListener("input", () => {
+      adminFilters.query = elements.adminSearch.value;
+      renderAdminList();
+    });
+
+    // ---- نسخ / تصدير ----
+    elements.copyDataBtn.addEventListener("click", async () => {
+      if (adminRecords.length === 0) { showAdminStatus("لا توجد بيانات لنسخها حالياً."); return; }
+      const ok = await copyToClipboard(toTsv(buildExportRows()));
+      showAdminStatus(ok
+        ? `تم نسخ بيانات ${adminRecords.length} متطوع — الصقها مباشرة في Google Sheets أو Excel.`
+        : "تعذر النسخ تلقائياً، استخدم زرار «تصدير CSV».");
+    });
+
+    elements.exportCsvBtn.addEventListener("click", () => {
+      if (adminRecords.length === 0) { showAdminStatus("لا توجد بيانات لتصديرها حالياً."); return; }
+      const csv = "\uFEFF" + toCsv(buildExportRows());
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "attendance-" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showAdminStatus(`تم تصدير ${adminRecords.length} تسجيل في ملف CSV.`);
+    });
+
+    // ---- الأرشفة والتصفير ----
+    elements.requestResetBtn.addEventListener("click", () => {
+      elements.adminStatusMsg.classList.remove("visible");
+      elements.confirmResetBox.classList.add("visible");
+    });
+
+    elements.cancelResetBtn.addEventListener("click", () => {
+      elements.confirmResetBox.classList.remove("visible");
+    });
+
+    elements.confirmResetBtn.addEventListener("click", async () => {
+      elements.confirmResetBox.classList.remove("visible");
+      try {
+        if (APPS_SCRIPT_URL) {
+          await adminRequest("adminReset"); // أرشفة وتصفير في الشيت
+        }
+      } catch (err) {
+        showAdminStatus("تعذر الأرشفة والتصفير في الشيت: " + (err.message || "خطأ غير معروف"));
+        return;
+      }
+      // نسخة أرشيف محلية قبل تصفير الحفظ المحلي
+      const current = loadDemoRecords();
+      try {
+        const key = CONFIG.STORAGE_KEY + "_archive";
+        const old = JSON.parse(localStorage.getItem(key) || "[]");
+        localStorage.setItem(key, JSON.stringify([...old, ...current]));
+      } catch (_) {}
+      saveDemoRecords([]);
+
+      hideBanner();
+      highlightShiftStat("");
+      await refreshUI(false);
+      await refreshAdminLog();
+      showAdminStatus(APPS_SCRIPT_URL
+        ? "تمت أرشفة بيانات الحدث وتصفير العداد بنجاح."
+        : "تمت الأرشفة (محلياً) وتصفير الحدث، والعداد أصبح 0.");
+    });
+
+    elements.restoreDemoBtn.addEventListener("click", async () => {
+      elements.confirmResetBox.classList.remove("visible");
+      memoryRecords = null;
+      try {
+        localStorage.removeItem(CONFIG.STORAGE_KEY);
+      } catch (_) {}
+      hideBanner();
+      highlightShiftStat("");
+      await refreshUI(false);
+      await refreshAdminLog();
+      showAdminStatus("تم استرجاع بيانات المعاينة التجريبية بنجاح.");
+    });
+
+    elements.lockAdminBtn.addEventListener("click", closeAdminModal);
+
+    updateEventShiftOptions();
+    updateParticipationOptions();
+    lastSelectedShift = elements.eventShift.value;
+    refreshUI(false);
+  </script>
+</body>
+</html>
