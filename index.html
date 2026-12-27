@@ -687,7 +687,6 @@
       background: var(--error-bg);
     }
 
-    /* زر التسجيل الرئيسي */
     /* ملاحظة الخصوصية وخانة الفيدباك السري */
     .privacy-note {
       display: flex;
@@ -840,7 +839,6 @@
     }
 
     /* سجل الحدث الحالي (معاينة تجريبية فقط) */
-
     .recent-card.hidden {
       display: none;
     }
@@ -976,7 +974,6 @@
     }
 
     /* سجل الحدث — داخل لوحة المسؤولين فقط */
-
     .admin-log .recent-header {
       margin-bottom: 8px;
     }
@@ -1063,9 +1060,6 @@
     }
 
     /* نافذة الإدارة المحمية بكلمة مرور */
-
-
-
     .admin-modal-header {
       display: flex;
       align-items: center;
@@ -1285,6 +1279,7 @@
         margin-inline-start: 47px;
       }
     }
+
     /* ===== نافذة المسؤولين (محسّنة للموبايل والشاشات القصيرة) ===== */
     .modal-backdrop {
       position: fixed;
@@ -1594,6 +1589,7 @@
       .admin-modal.is-wide { height: auto; min-height: 520px; }
       .admin-view-body { overflow: visible; }
     }
+
     /* ===== اللجنة / الإكمال التلقائي / التاريخ ===== */
     .name-field .input-wrap {
       position: relative;
@@ -1856,10 +1852,10 @@
           </div>
         </div>
 
-        <!-- الاسم ثلاثي (مع اقتراحات حسب اللجنة) -->
+        <!-- الاسم ثنائي (مع اقتراحات حسب اللجنة) -->
         <div class="field-group name-field">
           <label class="field-label" for="fullName">
-            الاسم ثلاثي<span class="required-mark" aria-hidden="true">*</span>
+            الاسم ثنائي (الاسم الأول والثاني فقط)<span class="required-mark" aria-hidden="true">*</span>
           </label>
           <div class="input-wrap">
             <span class="input-icon" aria-hidden="true">
@@ -1873,7 +1869,7 @@
               id="fullName"
               name="fullName"
               class="field-control"
-              placeholder="مثال: أحمد محمد محمود"
+              placeholder="مثال: أحمد محمد"
               autocomplete="off"
               role="combobox"
               aria-autocomplete="list"
@@ -1884,7 +1880,7 @@
             <ul class="suggest-list" id="nameSuggestions" role="listbox" aria-label="اقتراحات الأسماء"></ul>
           </div>
           <div class="field-footer">
-            <span class="field-hint" id="nameHint">اختر اللجنة أولاً لتظهر لك أسماء لجنتك — ولو اسمك مش موجود اكتبه بنفسك</span>
+            <span class="field-hint" id="nameHint">اختر اللجنة أولاً لتظهر لك أسماء لجنتك — ولو اسمك مش موجود اكتب اسمك ثنائي فقط (الأول والثاني)</span>
             <span class="field-error" id="fullNameError"></span>
           </div>
         </div>
@@ -2336,7 +2332,7 @@
      * لما تحط الرابط: التسجيل بيتبعت للشيت (POST) + بتتحدث الأسماء والعدادات من الشيت (GET) عند فتح الصفحة،
      * ومع ذلك بيفضل الحفظ المحلي (localStorage) شغال للوحة المسؤولين.
      */
-   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyaiU0jjU9mCiKNMcPvSprmFhndKc0tDPKX55FNUPLjE0FpgYHwNE9zIgamNKHkM-2laQ/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyaiU0jjU9mCiKNMcPvSprmFhndKc0tDPKX55FNUPLjE0FpgYHwNE9zIgamNKHkM-2laQ/exec";
 
     /**
      * إعدادات الصفحة:
@@ -2358,13 +2354,13 @@
       FOLLOWUP: HR_FOLLOWUP_SHIFT
     };
 
-    // أسماء المتطوعين لكل لجنة (للإكمال التلقائي) — بتتحدث تلقائياً من الشيت لو APPS_SCRIPT_URL مملوء
+    // أسماء المتطوعين لكل لجنة (ثنائية فقط للإكمال التلقائي) — بتتحدث تلقائياً من الشيت لو APPS_SCRIPT_URL مملوء
     const VOLUNTEERS_BY_COMMITTEE = {
       "لجنة HR": ["استبرق أسامة", "فرح محمد", "مؤمن يوسف", "يوسف طوسون", "ندى أحمد", "رانيا مصطفى", "شيماء", "حسن سيد"],
-      "لجنة اجتماعية": ["شيماء أشرف عزت", "يوسف أحمد عبدالقادر احمد رضوان", "بسيمة عبدربه محمد", "محمود صابر عنتر", "محمد حسام عبد المجيد محمد", "شيماء نجيب محمود زايد", "عمرو محمد زين", "مريم احمد", "رانيا مصطفى", "يوسف محمد طوسون", "محمد ابراهيم عبدالعال", "ولاء محمد", "منار عبدالحليم"],
-      "لجنة اقرأ": ["ندى محمد خيري", "منال محمد الافغاني", "محمد طارق رجب عواد", "عمرو محمد زين", "شيرين مجدي", "رانيا تامر سيد", "شهد خلف", "بسمه عادل", "نور محمد", "سلمى أنس"],
+      "لجنة اجتماعية": ["شيماء أشرف", "يوسف أحمد", "بسيمة عبدربه", "محمود صابر", "محمد حسام", "شيماء نجيب", "عمرو محمد", "مريم احمد", "رانيا مصطفى", "يوسف محمد", "محمد ابراهيم", "ولاء محمد", "منار عبدالحليم"],
+      "لجنة اقرأ": ["ندى محمد", "منال محمد", "محمد طارق", "عمرو محمد", "شيرين مجدي", "رانيا تامر", "شهد خلف", "بسمه عادل", "نور محمد", "سلمى أنس"],
       "لجنة تعليمية": ["شريفه", "محمد حسام", "محمد احمد", "حبيبه محمد"],
-      "لجنة دعاية": ["منه محمد نبيل صالح", "حور ابراهيم عبد الغني", "زينب محمد خيري", "انجي السيد طه", "سلمى عثمان", "ملك كمال", "محمود جمال عيسى", "محمد كرم", "سلمى انس", "مريم سعيد"]
+      "لجنة دعاية": ["منه محمد", "حور ابراهيم", "زينب محمد", "انجي السيد", "سلمى عثمان", "ملك كمال", "محمود جمال", "محمد كرم", "سلمى انس", "مريم سعيد"]
     };
 
     const EVENTS = [
@@ -2426,20 +2422,20 @@
       const ago = (mins) => new Date(Date.now() - mins * 60 * 1000).toISOString();
       const base = { taskRole: "", followedCommittee: "", followupDetails: "", isConfidential: false };
       return [
-        { ...base, id: "seed-1", fullName: "سارة محمود عبد الرحمن", whatsapp: "01023456789", committee: "لجنة اقرأ",
+        { ...base, id: "seed-1", fullName: "سارة محمود", whatsapp: "01023456789", committee: "لجنة اقرأ",
           shift: "فرز ومعرض", subDetail: "فرز الكتب والمعرض", eventDate: dayOffset(0),
           participationType: PARTICIPATION.TASK, taskRole: "مسؤولة ركن الكتب",
           notes: "تنظيم الركن كان ممتاز", createdAt: ago(10) },
-        { ...base, id: "seed-2", fullName: "عمر خالد إبراهيم", whatsapp: "01145678901", committee: "لجنة دعاية",
+        { ...base, id: "seed-2", fullName: "عمر خالد", whatsapp: "01145678901", committee: "لجنة دعاية",
           shift: "دعاية", subDetail: "أوفلاين - شارع عباس العقاد", eventDate: dayOffset(0),
           participationType: PARTICIPATION.EVENT, notes: "لا يوجد", createdAt: ago(26) },
-        { ...base, id: "seed-3", fullName: "مريم طارق حسن", whatsapp: "01278901234", committee: "لجنة تعليمية",
+        { ...base, id: "seed-3", fullName: "مريم طارق", whatsapp: "01278901234", committee: "لجنة تعليمية",
           shift: "حصص", subDetail: "عربي مستوى أول", eventDate: dayOffset(1),
           participationType: PARTICIPATION.EVENT, notes: "مراجعة القراءة والكتابة", createdAt: ago(48) },
-        { ...base, id: "seed-4", fullName: "يوسف أحمد مصطفى", whatsapp: "01534567890", committee: "لجنة اجتماعية",
+        { ...base, id: "seed-4", fullName: "يوسف أحمد", whatsapp: "01534567890", committee: "لجنة اجتماعية",
           shift: "كرنفال فرحه", subDetail: "ركن الألعاب والرسم", eventDate: dayOffset(3),
           participationType: PARTICIPATION.EVENT, notes: "لا يوجد", createdAt: ago(60) },
-        { ...base, id: "seed-5", fullName: "ندى وليد سمير", whatsapp: "01098765432", committee: "لجنة HR",
+        { ...base, id: "seed-5", fullName: "ندى وليد", whatsapp: "01098765432", committee: "لجنة HR",
           shift: "خروجه الحديقة", subDetail: "الحديقة الدولية", eventDate: dayOffset(2),
           participationType: PARTICIPATION.FOLLOWUP, followedCommittee: "الكل",
           followupDetails: "اتصلت بالمتطوعين واحد واحد وأكدت حضورهم وجبت ملاحظاتهم.",
@@ -3274,15 +3270,15 @@
         setFieldError(elements.committee, elements.committeeError, "");
       }
 
-      // 2) الاسم (من القائمة أو ثلاثي لو متطوع جديد)
+      // 2) الاسم (ثنائي فقط: الاسم الأول والثاني)
       const rawName = elements.fullName.value.trim().replace(/\s+/g, " ");
-      const nameParts = rawName.split(" ").filter((p) => p.length >= 2);
+      const nameParts = rawName.split(" ").filter(Boolean);
       if (!rawName) {
-        setFieldError(elements.fullName, elements.fullNameError, "برجاء إدخال الاسم ثلاثي");
-        markInvalid("الاسم ثلاثي", elements.fullName);
-      } else if (!isKnownVolunteer(committee, rawName) && nameParts.length < 3) {
-        setFieldError(elements.fullName, elements.fullNameError, "برجاء كتابة الاسم ثلاثي على الأقل (مثال: أحمد محمد محمود) أو اختاره من القائمة");
-        markInvalid("الاسم ثلاثي (3 أسماء)", elements.fullName);
+        setFieldError(elements.fullName, elements.fullNameError, "برجاء إدخال الاسم ثنائي (الاسم الأول والثاني)");
+        markInvalid("الاسم ثنائي", elements.fullName);
+      } else if (nameParts.length !== 2) {
+        setFieldError(elements.fullName, elements.fullNameError, "برجاء كتابة اسمين فقط (الاسم الأول والثاني بدون ثالث)");
+        markInvalid("الاسم ثنائي (اسمين فقط)", elements.fullName);
       } else {
         setFieldError(elements.fullName, elements.fullNameError, "");
       }
